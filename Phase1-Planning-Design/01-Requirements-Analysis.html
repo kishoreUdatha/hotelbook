@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Requirements Gathering & Analysis - Hotel & Restaurant Booking System</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        .header {
+            text-align: center;
+            padding: 30px 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 8px;
+            margin-bottom: 40px;
+        }
+        .header h1 { font-size: 2.5em; margin-bottom: 10px; }
+        .section { margin-bottom: 40px; }
+        .section-title {
+            font-size: 2em;
+            color: #667eea;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+        .subsection-title {
+            font-size: 1.5em;
+            color: #764ba2;
+            margin: 25px 0 15px 0;
+        }
+        .req-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .req-table thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .req-table th, .req-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        .req-table tbody tr:hover { background: #f8f9fa; }
+        .priority-high { color: #dc3545; font-weight: bold; }
+        .priority-medium { color: #ffc107; font-weight: bold; }
+        .priority-low { color: #28a745; font-weight: bold; }
+        .card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #667eea;
+        }
+        .card h3 { color: #667eea; margin-bottom: 15px; }
+        .user-story {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-left: 4px solid #764ba2;
+            border-radius: 4px;
+        }
+        .acceptance-criteria {
+            background: #e7f3ff;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+        ul { margin-left: 20px; margin-top: 10px; }
+        li { margin: 8px 0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Requirements Gathering & Analysis</h1>
+            <p>Hotel & Restaurant Booking System - Phase 1</p>
+        </div>
+
+        <!-- Stakeholder Identification -->
+        <div class="section">
+            <h2 class="section-title">1. Stakeholder Identification</h2>
+
+            <table class="req-table">
+                <thead>
+                    <tr>
+                        <th>Stakeholder Type</th>
+                        <th>Role</th>
+                        <th>Key Requirements</th>
+                        <th>Priority</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>End Users (Guests)</strong></td>
+                        <td>Book hotels & restaurants</td>
+                        <td>Easy booking, secure payments, mobile access</td>
+                        <td class="priority-high">High</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Hotel Managers</strong></td>
+                        <td>Manage rooms & bookings</td>
+                        <td>Real-time availability, pricing control, analytics</td>
+                        <td class="priority-high">High</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Restaurant Managers</strong></td>
+                        <td>Manage tables & reservations</td>
+                        <td>Table management, menu updates, capacity control</td>
+                        <td class="priority-high">High</td>
+                    </tr>
+                    <tr>
+                        <td><strong>System Administrators</strong></td>
+                        <td>Platform management</td>
+                        <td>User management, system configuration, reporting</td>
+                        <td class="priority-high">High</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Business Owners</strong></td>
+                        <td>Monitor business performance</td>
+                        <td>Revenue reports, KPI dashboards, growth metrics</td>
+                        <td class="priority-medium">Medium</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Customer Support</strong></td>
+                        <td>Handle user queries</td>
+                        <td>Ticket system, user history, communication tools</td>
+                        <td class="priority-medium">Medium</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Marketing Team</strong></td>
+                        <td>Promote services</td>
+                        <td>Campaign tools, analytics, customer segmentation</td>
+                        <td class="priority-low">Low</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Functional Requirements -->
+        <div class="section">
+            <h2 class="section-title">2. Functional Requirements</h2>
+
+            <h3 class="subsection-title">2.1 User Management Module</h3>
+            <table class="req-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Requirement</th>
+                        <th>Description</th>
+                        <th>Priority</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>FR-UM-001</td>
+                        <td>User Registration</td>
+                        <td>Users can create accounts with email/phone verification</td>
+                        <td class="priority-high">High</td>
+                    </tr>
+                    <tr>
+                        <td>FR-UM-002</td>
+                        <td>Authentication</td>
+                        <td>Secure login with email/password and social media options</td>
+                        <td class="priority-high">High</td>
+                    </tr>
+                    <tr>
+                        <td>FR-UM-003</td>
+                        <td>Profile Management</td>
+                        <td>Users can update personal information, preferences, and settings</td>
+                        <td class="priority-high">High</td>
+                    </tr>
+                    <tr>
+                        <td>FR-UM-004</td>
+                        <td>Password Recovery</td>
+                        <td>Users can reset forgotten passwords via email/SMS</td>
+                        <td class="priority-high">High</td>
+                    </tr>
+                    <tr>
+                        <td>FR-UM-005</td>
+                        <td>Role-Based Access</td>
+                        <td>Different permission levels for guests, managers, admins</td>
+                        <td class="priority-high">High</td>
+                    </tr>
+                    <tr>
+                        <td>FR-UM-006</td>
+                        <td>Guest Checkout</td>
+                        <td>Allow bookings without mandatory registration</td>
+                        <td class="priority-medium">Medium</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3 class="subsection-title">2.2 Hotel Booking Module</h3>
+            <table class="req-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Requirement</th>
+                        <th>Description</th>
+                        <th>Priority</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>FR-HB-001</td>
+                        <td>Hotel Search</td>
+                        <td>Search by location, dates, guests, price range, amenities</td>
+                        <td class="priority-high">High</td>
+                    </tr>
+                    <tr>
+                        <td>FR-HB-002</td>
+                        <td>Room Availability</td>
+                        <td>Real-time availability checking with calendar view</td>
+                        <td class="priority-high">High</td>
+                    </tr>
+                    <tr>
+                        <td>FR-HB-003</td>
+                        <td>Room Details</td>
+                        <td>Display photos, amenities, pricing, policies</td>
+                        <td class="priority-high">High</td>
+                    </tr>
+                    <tr>
+                        <td>FR-HB-004</td>
+                        <td>Booking Creation</td>
+                        <td>Create bookings with guest details and special requests</td>
+                        <td class="priority-high">High</td>
+                    </tr>
+                    <tr>
+                        <td>FR-HB-005</td>
+                        <td>Booking Modification</td>
+                        <td>Users can modify dates/rooms based on availability</td>
+                        <td class="priority-high">High</td>
+                    </tr>
+                    <tr>
+                        <td>FR-HB-006</td>
+                        <td>Booking Cancellation</td>
+                        <td>Cancel bookings with refund policy enforcement</td>
+                        <td class="priority-high">High</td>
+                    </tr>
+                    <tr>
+                        <td>FR-HB-007</td>
+                        <td>Multiple Rooms</td>
+                        <td>Book multiple rooms in single transaction</td>
+                        <td class="priority-medium">Medium</td>
+                    </tr>
+                    <tr>
+                        <td>FR-HB-008</td>
+                        <td>Room Comparison</td>
+                        <td>Compare multiple rooms side-by-side</td>
+                        <td class="priority-low">Low</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3 class="subsection-title">2.3 Restaurant Booking Module</h3>
+            <table class="req-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Requirement</th>
+                        <th>Description</th>
+                        <th>Priority</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>FR-RB-001</td>
+                        <td>Restaurant Search</td>
+                        <td>Search by location, cuisine, date, time, party size</td>
+                        <td class="priority-high">High</td>
+                    </tr>
+                    <tr>
+                        <td>FR-RB-002</td>
+                        <td>Table Availability</td>
+                        <td>Check available time slots for party size</td>
+                        <td class="priority-high">High</td>
+                    </tr>
+                    <tr>
+                        <td>FR-RB-003</td>
+                        <td>Reservation Creation</td>
+                        <td>Book tables with guest details and preferences</td>
+                        <td class="priority-high">High</td>
+                    </tr>
+                    <tr>
+                        <td>FR-RB-004</td>
+                        <td>Menu Browsing</td>
+                        <td>View restaurant menus with photos and pricing</td>
+                        <td class="priority-high">High</td>
+                    </tr>
+                    <tr>
+                        <td>FR-RB-005</td>
+                        <td>Special Requests</td>
+                        <td>Add dietary restrictions, occasions, seating preferences</td>
+                        <td class="priority-medium">Medium</td>
+                    </tr>
+                    <tr>
+                        <td>FR-RB-006</td>
+                        <td>Pre-order Food</td>
+                        <td>Option to pre-order meals during reservation</td>
+                        <td class="priority-low">Low</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3 class="subsection-title">2.4 Payment Processing Module</h3>
+            <table class="req-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Requirement</th>
+                        <th>Description</th>
+                        <th>Priority</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>FR-PM-001</td>
+                        <td>Payment Gateway Integration</td>
+                        <td>Support Stripe, PayPal, Razorpay</td>
+                        <td class="priority-high">High</td>
+                    </tr>
+                    <tr>
+                        <td>FR-PM-002</td>
+                        <td>Card Processing</td>
+                        <td>Accept credit/debit cards with PCI compliance</td>
+                        <td class="priority-high">High</td>
+                    </tr>
+                    <tr>
+                        <td>FR-PM-003</td>
+                        <td>Payment Methods</td>
+                        <td>Support multiple payment methods (cards, wallets, UPI)</td>
+                        <td class="priority-high">High</td>
+                    </tr>
+                    <tr>
+                        <td>FR-PM-004</td>
+                        <td>Invoice Generation</td>
+                        <td>Auto-generate invoices with tax calculations</td>
+                        <td class="priority-high">High</td>
+                    </tr>
+                    <tr>
+                        <td>FR-PM-005</td>
+                        <td>Refund Management</td>
+                        <td>Process refunds based on cancellation policies</td>
+                        <td class="priority-high">High</td>
+                    </tr>
+                    <tr>
+                        <td>FR-PM-006</td>
+                        <td>Payment History</td>
+                        <td>Users can view all transaction history</td>
+                        <td class="priority-medium">Medium</td>
+                    </tr>
+                    <tr>
+                        <td>FR-PM-007</td>
+                        <td>Saved Payment Methods</td>
+                        <td>Securely store payment methods for quick checkout</td>
+                        <td class="priority-medium">Medium</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- User Stories -->
+        <div class="section">
+            <h2 class="section-title">3. User Stories</h2>
+
+            <div class="card">
+                <h3>Epic 1: Hotel Booking Journey</h3>
+
+                <div class="user-story">
+                    <strong>US-001:</strong> As a guest, I want to search for hotels by location and dates so that I can find available accommodations for my trip.
+                    <div class="acceptance-criteria">
+                        <strong>Acceptance Criteria:</strong>
+                        <ul>
+                            <li>Search form with location, check-in, check-out, and guest count</li>
+                            <li>Auto-complete for location search</li>
+                            <li>Date picker with calendar view</li>
+                            <li>Results display within 2 seconds</li>
+                            <li>Sort and filter options available</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="user-story">
+                    <strong>US-002:</strong> As a guest, I want to view detailed information about rooms including photos and amenities so that I can make an informed decision.
+                    <div class="acceptance-criteria">
+                        <strong>Acceptance Criteria:</strong>
+                        <ul>
+                            <li>High-quality image gallery with zoom capability</li>
+                            <li>Complete list of amenities with icons</li>
+                            <li>Room size and bed configuration</li>
+                            <li>Cancellation policy clearly displayed</li>
+                            <li>Guest reviews and ratings visible</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="user-story">
+                    <strong>US-003:</strong> As a guest, I want to complete my booking with secure payment so that I can confirm my reservation.
+                    <div class="acceptance-criteria">
+                        <strong>Acceptance Criteria:</strong>
+                        <ul>
+                            <li>Secure payment form with SSL encryption</li>
+                            <li>Multiple payment options available</li>
+                            <li>Booking summary before payment</li>
+                            <li>Instant confirmation email sent</li>
+                            <li>Booking reference number generated</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Epic 2: Restaurant Reservation</h3>
+
+                <div class="user-story">
+                    <strong>US-004:</strong> As a guest, I want to find restaurants by cuisine type and location so that I can choose where to dine.
+                    <div class="acceptance-criteria">
+                        <strong>Acceptance Criteria:</strong>
+                        <ul>
+                            <li>Filter by cuisine type (Italian, Chinese, Indian, etc.)</li>
+                            <li>Location-based search with map view</li>
+                            <li>Price range filter</li>
+                            <li>Restaurant ratings and reviews displayed</li>
+                            <li>Photos of restaurant and dishes</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="user-story">
+                    <strong>US-005:</strong> As a guest, I want to reserve a table for a specific date and time so that I don't have to wait.
+                    <div class="acceptance-criteria">
+                        <strong>Acceptance Criteria:</strong>
+                        <ul>
+                            <li>Date and time picker</li>
+                            <li>Party size selection</li>
+                            <li>Available time slots shown</li>
+                            <li>Special requests field (dietary, seating)</li>
+                            <li>Confirmation sent via email/SMS</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Epic 3: Admin Management</h3>
+
+                <div class="user-story">
+                    <strong>US-006:</strong> As a hotel manager, I want to manage room inventory and pricing so that I can optimize revenue.
+                    <div class="acceptance-criteria">
+                        <strong>Acceptance Criteria:</strong>
+                        <ul>
+                            <li>Calendar view of all rooms</li>
+                            <li>Update availability status</li>
+                            <li>Set dynamic pricing by date</li>
+                            <li>Bulk update options</li>
+                            <li>Override bookings when needed</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="user-story">
+                    <strong>US-007:</strong> As an administrator, I want to view analytics and reports so that I can track business performance.
+                    <div class="acceptance-criteria">
+                        <strong>Acceptance Criteria:</strong>
+                        <ul>
+                            <li>Dashboard with key metrics (occupancy, revenue, bookings)</li>
+                            <li>Date range filters</li>
+                            <li>Exportable reports (PDF, Excel)</li>
+                            <li>Visual charts and graphs</li>
+                            <li>Comparison with previous periods</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Non-Functional Requirements -->
+        <div class="section">
+            <h2 class="section-title">4. Non-Functional Requirements</h2>
+
+            <table class="req-table">
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Requirement</th>
+                        <th>Target Metric</th>
+                        <th>Priority</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Performance</strong></td>
+                        <td>Page Load Time</td>
+                        <td>< 3 seconds</td>
+                        <td class="priority-high">High</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Performance</strong></td>
+                        <td>API Response Time</td>
+                        <td>< 200ms</td>
+                        <td class="priority-high">High</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Performance</strong></td>
+                        <td>Database Query Time</td>
+                        <td>< 100ms</td>
+                        <td class="priority-high">High</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Availability</strong></td>
+                        <td>System Uptime</td>
+                        <td>99.9%</td>
+                        <td class="priority-high">High</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Scalability</strong></td>
+                        <td>Concurrent Users</td>
+                        <td>10,000+ simultaneous users</td>
+                        <td class="priority-high">High</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Security</strong></td>
+                        <td>Data Encryption</td>
+                        <td>AES-256 for sensitive data</td>
+                        <td class="priority-high">High</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Security</strong></td>
+                        <td>Authentication</td>
+                        <td>JWT with refresh tokens</td>
+                        <td class="priority-high">High</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Security</strong></td>
+                        <td>PCI-DSS Compliance</td>
+                        <td>Level 1 certification</td>
+                        <td class="priority-high">High</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Usability</strong></td>
+                        <td>Mobile Responsiveness</td>
+                        <td>100% mobile-friendly</td>
+                        <td class="priority-high">High</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Usability</strong></td>
+                        <td>Browser Support</td>
+                        <td>Chrome, Firefox, Safari, Edge (last 2 versions)</td>
+                        <td class="priority-high">High</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Accessibility</strong></td>
+                        <td>WCAG Compliance</td>
+                        <td>Level AA</td>
+                        <td class="priority-medium">Medium</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Reliability</strong></td>
+                        <td>Data Backup</td>
+                        <td>Daily automated backups</td>
+                        <td class="priority-high">High</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Reliability</strong></td>
+                        <td>Disaster Recovery</td>
+                        <td>RTO < 4 hours, RPO < 1 hour</td>
+                        <td class="priority-medium">Medium</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Business Requirements -->
+        <div class="section">
+            <h2 class="section-title">5. Business Requirements</h2>
+
+            <div class="card">
+                <h3>Revenue Model</h3>
+                <ul>
+                    <li><strong>Commission-based:</strong> 10-15% commission on hotel bookings</li>
+                    <li><strong>Subscription Plans:</strong> Premium features for hotels/restaurants</li>
+                    <li><strong>Featured Listings:</strong> Paid promotion for visibility</li>
+                    <li><strong>Advertisement:</strong> Banner ads and sponsored content</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Key Performance Indicators (KPIs)</h3>
+                <ul>
+                    <li>Monthly Active Users (MAU): Target 50,000 in Year 1</li>
+                    <li>Booking Conversion Rate: Target 3-5%</li>
+                    <li>Average Booking Value: Target $150</li>
+                    <li>Customer Retention Rate: Target 40%</li>
+                    <li>Customer Satisfaction Score: Target 4.5/5</li>
+                    <li>Monthly Recurring Revenue (MRR): Target growth of 15%</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Compliance Requirements</h3>
+                <ul>
+                    <li><strong>GDPR:</strong> Data privacy and user consent management</li>
+                    <li><strong>PCI-DSS:</strong> Payment card data security</li>
+                    <li><strong>ADA:</strong> Accessibility compliance for users with disabilities</li>
+                    <li><strong>SOC 2:</strong> Security and availability controls</li>
+                    <li><strong>Local Regulations:</strong> Tourism and hospitality laws</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Constraints and Assumptions -->
+        <div class="section">
+            <h2 class="section-title">6. Constraints & Assumptions</h2>
+
+            <div class="card">
+                <h3>Technical Constraints</h3>
+                <ul>
+                    <li>Must support legacy browsers (IE11 not required)</li>
+                    <li>API rate limits from third-party services</li>
+                    <li>Payment gateway processing fees</li>
+                    <li>Cloud infrastructure costs within budget</li>
+                    <li>Real-time sync limitations with external systems</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Business Constraints</h3>
+                <ul>
+                    <li>Project timeline: 6-9 months for MVP launch</li>
+                    <li>Budget ceiling: $150,000 for initial development</li>
+                    <li>Team size: Maximum 12 members</li>
+                    <li>Market competition from established players</li>
+                    <li>Seasonal demand fluctuations</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Assumptions</h3>
+                <ul>
+                    <li>Users have reliable internet connectivity</li>
+                    <li>Hotels/restaurants will provide accurate data</li>
+                    <li>Payment gateways will maintain 99%+ uptime</li>
+                    <li>Cloud services will be available as needed</li>
+                    <li>Team members will be available full-time</li>
+                    <li>Third-party APIs will remain stable</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>

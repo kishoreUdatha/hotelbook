@@ -1,0 +1,47 @@
+{
+  "name": "hotel-restaurant-booking-backend",
+  "version": "1.0.0",
+  "description": "Backend microservices for hotel and restaurant booking system",
+  "main": "index.js",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:gateway\" \"npm run dev:user\" \"npm run dev:hotel\" \"npm run dev:restaurant\" \"npm run dev:booking\" \"npm run dev:payment\"",
+    "dev:gateway": "cd services/api-gateway && npm run dev",
+    "dev:user": "cd services/user-service && npm run dev",
+    "dev:hotel": "cd services/hotel-service && npm run dev",
+    "dev:restaurant": "cd services/restaurant-service && npm run dev",
+    "dev:booking": "cd services/booking-service && npm run dev",
+    "dev:payment": "cd services/payment-service && npm run dev",
+    "install:all": "npm install && cd services/api-gateway && npm install && cd ../user-service && npm install && cd ../hotel-service && npm install && cd ../restaurant-service && npm install && cd ../booking-service && npm install && cd ../payment-service && npm install",
+    "test": "jest --coverage",
+    "test:watch": "jest --watch",
+    "migrate:latest": "cd database && npx knex migrate:latest",
+    "migrate:rollback": "cd database && npx knex migrate:rollback",
+    "seed:run": "cd database && npx knex seed:run",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write \"**/*.{js,json,md}\""
+  },
+  "keywords": [
+    "hotel",
+    "restaurant",
+    "booking",
+    "microservices",
+    "nodejs"
+  ],
+  "author": "Booking System Team",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "concurrently": "^8.2.2",
+    "eslint": "^8.55.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-node": "^11.1.0",
+    "jest": "^29.7.0",
+    "nodemon": "^3.0.2",
+    "prettier": "^3.1.1",
+    "supertest": "^6.3.3"
+  },
+  "dependencies": {
+    "dotenv": "^16.3.1"
+  }
+}

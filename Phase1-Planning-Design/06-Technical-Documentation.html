@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technical Documentation - Hotel & Restaurant Booking System</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        .header {
+            text-align: center;
+            padding: 30px 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 8px;
+            margin-bottom: 40px;
+        }
+        .header h1 { font-size: 2.5em; margin-bottom: 10px; }
+        .section { margin-bottom: 40px; }
+        .section-title {
+            font-size: 2em;
+            color: #667eea;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+        .subsection-title {
+            font-size: 1.5em;
+            color: #764ba2;
+            margin: 25px 0 15px 0;
+        }
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+        .info-box {
+            background: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        .warning-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        .success-box {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        tbody tr:hover { background: #f8f9fa; }
+        ul { margin-left: 20px; margin-top: 10px; }
+        li { margin: 8px 0; }
+        pre { white-space: pre-wrap; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Technical Documentation</h1>
+            <p>Hotel & Restaurant Booking System - Development Guide</p>
+        </div>
+
+        <!-- Project Setup -->
+        <div class="section">
+            <h2 class="section-title">1. Project Setup & Structure</h2>
+
+            <h3 class="subsection-title">Project Directory Structure</h3>
+            <div class="code-block">
+<pre>
+booking-system/
+├── frontend/
+│   ├── public/
+│   │   ├── index.html
+│   │   ├── favicon.ico
+│   │   └── assets/
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── common/
+│   │   │   │   ├── Button/
+│   │   │   │   ├── Input/
+│   │   │   │   ├── Card/
+│   │   │   │   └── Modal/
+│   │   │   ├── hotel/
+│   │   │   │   ├── HotelCard/
+│   │   │   │   ├── HotelDetails/
+│   │   │   │   └── RoomList/
+│   │   │   └── restaurant/
+│   │   │       ├── RestaurantCard/
+│   │   │       └── MenuDisplay/
+│   │   ├── pages/
+│   │   │   ├── Home/
+│   │   │   ├── HotelSearch/
+│   │   │   ├── HotelDetails/
+│   │   │   ├── RestaurantSearch/
+│   │   │   ├── Booking/
+│   │   │   └── Profile/
+│   │   ├── services/
+│   │   │   ├── api.js
+│   │   │   ├── auth.service.js
+│   │   │   ├── hotel.service.js
+│   │   │   └── restaurant.service.js
+│   │   ├── store/
+│   │   │   ├── slices/
+│   │   │   │   ├── authSlice.js
+│   │   │   │   ├── hotelSlice.js
+│   │   │   │   └── bookingSlice.js
+│   │   │   └── store.js
+│   │   ├── utils/
+│   │   │   ├── validators.js
+│   │   │   ├── formatters.js
+│   │   │   └── constants.js
+│   │   ├── hooks/
+│   │   │   ├── useAuth.js
+│   │   │   └── useBooking.js
+│   │   ├── styles/
+│   │   │   ├── globals.css
+│   │   │   └── variables.css
+│   │   ├── App.jsx
+│   │   └── index.jsx
+│   ├── package.json
+│   ├── .env.example
+│   └── README.md
+│
+├── backend/
+│   ├── services/
+│   │   ├── user-service/
+│   │   │   ├── src/
+│   │   │   │   ├── controllers/
+│   │   │   │   ├── models/
+│   │   │   │   ├── routes/
+│   │   │   │   ├── middleware/
+│   │   │   │   ├── utils/
+│   │   │   │   └── app.js
+│   │   │   ├── tests/
+│   │   │   ├── Dockerfile
+│   │   │   └── package.json
+│   │   ├── hotel-service/
+│   │   ├── restaurant-service/
+│   │   ├── booking-service/
+│   │   ├── payment-service/
+│   │   └── notification-service/
+│   ├── shared/
+│   │   ├── config/
+│   │   ├── middleware/
+│   │   └── utils/
+│   └── api-gateway/
+│       ├── src/
+│       ├── Dockerfile
+│       └── package.json
+│
+├── database/
+│   ├── migrations/
+│   ├── seeds/
+│   └── scripts/
+│
+├── infrastructure/
+│   ├── docker/
+│   │   └── docker-compose.yml
+│   ├── kubernetes/
+│   │   ├── deployments/
+│   │   └── services/
+│   └── terraform/
+│
+├── docs/
+│   ├── api/
+│   ├── architecture/
+│   └── guides/
+│
+├── tests/
+│   ├── unit/
+│   ├── integration/
+│   └── e2e/
+│
+├── .github/
+│   └── workflows/
+│       ├── ci.yml
+│       └── cd.yml
+│
+├── .gitignore
+├── README.md
+└── docker-compose.yml
+</pre>
+            </div>
+
+            <h3 class="subsection-title">Environment Setup</h3>
+            <div class="code-block">
+<pre>
+# .env.example
+
+# Application
+NODE_ENV=development
+PORT=3000
+API_VERSION=v1
+
+# Database - PostgreSQL
+DATABASE_URL=postgresql://user:password@localhost:5432/booking_db
+DB_HOST=localhost
+DB_PORT=5432
+DB_NAME=booking_db
+DB_USER=postgres
+DB_PASSWORD=your_password
+
+# Database - MongoDB
+MONGODB_URI=mongodb://localhost:27017/booking_reviews
+MONGO_DB_NAME=booking_reviews
+
+# Redis
+REDIS_HOST=localhost
+REDIS_PORT=6379
+REDIS_PASSWORD=your_redis_password
+
+# JWT
+JWT_SECRET=your_super_secret_jwt_key_change_this
+JWT_EXPIRES_IN=15m
+REFRESH_TOKEN_SECRET=your_refresh_token_secret
+REFRESH_TOKEN_EXPIRES_IN=7d
+
+# Email Service
+SMTP_HOST=smtp.sendgrid.net
+SMTP_PORT=587
+SMTP_USER=apikey
+SMTP_PASSWORD=your_sendgrid_api_key
+FROM_EMAIL=noreply@bookingsystem.com
+FROM_NAME=Booking System
+
+# SMS Service (Twilio)
+TWILIO_ACCOUNT_SID=your_account_sid
+TWILIO_AUTH_TOKEN=your_auth_token
+TWILIO_PHONE_NUMBER=+1234567890
+
+# Payment Gateway (Stripe)
+STRIPE_PUBLIC_KEY=pk_test_xxxxxxxxxxxx
+STRIPE_SECRET_KEY=sk_test_xxxxxxxxxxxx
+STRIPE_WEBHOOK_SECRET=whsec_xxxxxxxxxxxx
+
+# AWS
+AWS_ACCESS_KEY_ID=your_access_key
+AWS_SECRET_ACCESS_KEY=your_secret_key
+AWS_REGION=us-east-1
+AWS_S3_BUCKET=booking-system-uploads
+
+# Google APIs
+GOOGLE_MAPS_API_KEY=your_google_maps_api_key
+GOOGLE_CLIENT_ID=your_google_oauth_client_id
+GOOGLE_CLIENT_SECRET=your_google_oauth_secret
+
+# OpenAI (for AI features)
+OPENAI_API_KEY=sk-xxxxxxxxxxxx
+
+# Frontend URL
+FRONTEND_URL=http://localhost:3001
+
+# CORS Origins
+CORS_ORIGINS=http://localhost:3001,http://localhost:3000
+
+# Rate Limiting
+RATE_LIMIT_WINDOW_MS=900000
+RATE_LIMIT_MAX_REQUESTS=100
+
+# File Upload
+MAX_FILE_SIZE=5242880
+ALLOWED_FILE_TYPES=image/jpeg,image/png,image/webp
+
+# Logging
+LOG_LEVEL=debug
+LOG_FILE_PATH=./logs
+</pre>
+            </div>
+        </div>
+
+        <!-- Installation Guide -->
+        <div class="section">
+            <h2 class="section-title">2. Installation & Setup Guide</h2>
+
+            <h3 class="subsection-title">Prerequisites</h3>
+            <div class="info-box">
+                <ul>
+                    <li><strong>Node.js:</strong> v20.x LTS or higher</li>
+                    <li><strong>npm:</strong> v10.x or higher (or yarn v1.22+)</li>
+                    <li><strong>Docker:</strong> v24.x or higher</li>
+                    <li><strong>Docker Compose:</strong> v2.x or higher</li>
+                    <li><strong>PostgreSQL:</strong> v16.x or higher</li>
+                    <li><strong>MongoDB:</strong> v7.x or higher</li>
+                    <li><strong>Redis:</strong> v7.x or higher</li>
+                    <li><strong>Git:</strong> Latest version</li>
+                </ul>
+            </div>
+
+            <h3 class="subsection-title">Installation Steps</h3>
+
+            <h4>1. Clone the Repository</h4>
+            <div class="code-block">
+<pre>
+# Clone the repository
+git clone https://github.com/your-org/booking-system.git
+cd booking-system
+
+# Create environment files
+cp frontend/.env.example frontend/.env
+cp backend/services/user-service/.env.example backend/services/user-service/.env
+</pre>
+            </div>
+
+            <h4>2. Start Infrastructure with Docker</h4>
+            <div class="code-block">
+<pre>
+# Start all infrastructure services
+docker-compose up -d
+
+# Verify services are running
+docker-compose ps
+
+# View logs
+docker-compose logs -f
+</pre>
+            </div>
+
+            <h4>3. Setup Backend Services</h4>
+            <div class="code-block">
+<pre>
+# Navigate to backend
+cd backend
+
+# Install dependencies for all services
+npm run install:all
+
+# Run database migrations
+npm run migrate:latest
+
+# Seed database with initial data
+npm run seed:run
+
+# Start all microservices in development mode
+npm run dev
+
+# Or start individual services
+cd services/user-service && npm run dev
+</pre>
+            </div>
+
+            <h4>4. Setup Frontend</h4>
+            <div class="code-block">
+<pre>
+# Navigate to frontend
+cd frontend
+
+# Install dependencies
+npm install
+
+# Start development server
+npm run dev
+
+# Build for production
+npm run build
+</pre>
+            </div>
+
+            <h4>5. Verify Installation</h4>
+            <div class="success-box">
+                <strong>Service URLs:</strong>
+                <ul>
+                    <li><strong>Frontend:</strong> http://localhost:3001</li>
+                    <li><strong>API Gateway:</strong> http://localhost:3000/api</li>
+                    <li><strong>User Service:</strong> http://localhost:3001/api/users</li>
+                    <li><strong>Hotel Service:</strong> http://localhost:3002/api/hotels</li>
+                    <li><strong>PostgreSQL:</strong> localhost:5432</li>
+                    <li><strong>MongoDB:</strong> localhost:27017</li>
+                    <li><strong>Redis:</strong> localhost:6379</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Development Workflow -->
+        <div class="section">
+            <h2 class="section-title">3. Development Workflow</h2>
+
+            <h3 class="subsection-title">Git Workflow</h3>
+            <div class="code-block">
+<pre>
+# Create a feature branch
+git checkout -b feature/hotel-search
+
+# Make changes and commit
+git add .
+git commit -m "feat: implement hotel search functionality"
+
+# Push branch to remote
+git push origin feature/hotel-search
+
+# Create pull request on GitHub
+# After review and approval, merge to develop branch
+</pre>
+            </div>
+
+            <h3 class="subsection-title">Branch Strategy</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Branch</th>
+                        <th>Purpose</th>
+                        <th>Protected</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>main</strong></td>
+                        <td>Production-ready code</td>
+                        <td>Yes</td>
+                    </tr>
+                    <tr>
+                        <td><strong>develop</strong></td>
+                        <td>Integration branch for features</td>
+                        <td>Yes</td>
+                    </tr>
+                    <tr>
+                        <td><strong>feature/*</strong></td>
+                        <td>New features</td>
+                        <td>No</td>
+                    </tr>
+                    <tr>
+                        <td><strong>bugfix/*</strong></td>
+                        <td>Bug fixes</td>
+                        <td>No</td>
+                    </tr>
+                    <tr>
+                        <td><strong>hotfix/*</strong></td>
+                        <td>Urgent production fixes</td>
+                        <td>No</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3 class="subsection-title">Commit Message Convention</h3>
+            <div class="info-box">
+                <strong>Format:</strong> <code>&lt;type&gt;(&lt;scope&gt;): &lt;subject&gt;</code>
+                <br><br>
+                <strong>Types:</strong>
+                <ul>
+                    <li><strong>feat:</strong> New feature</li>
+                    <li><strong>fix:</strong> Bug fix</li>
+                    <li><strong>docs:</strong> Documentation changes</li>
+                    <li><strong>style:</strong> Code style changes (formatting)</li>
+                    <li><strong>refactor:</strong> Code refactoring</li>
+                    <li><strong>test:</strong> Adding or updating tests</li>
+                    <li><strong>chore:</strong> Build process or auxiliary tool changes</li>
+                </ul>
+                <br>
+                <strong>Examples:</strong>
+                <ul>
+                    <li><code>feat(hotel): add room availability calendar</code></li>
+                    <li><code>fix(booking): resolve payment processing issue</code></li>
+                    <li><code>docs(api): update authentication endpoints</code></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Testing Guidelines -->
+        <div class="section">
+            <h2 class="section-title">4. Testing Strategy</h2>
+
+            <h3 class="subsection-title">Unit Testing</h3>
+            <div class="code-block">
+<pre>
+// Example: User Service Unit Test
+// tests/unit/user.service.test.js
+
+const { createUser, getUserById } = require('../../src/services/user.service');
+const { User } = require('../../src/models');
+
+describe('User Service', () => {
+  describe('createUser', () => {
+    it('should create a new user with valid data', async () => {
+      const userData = {
+        email: 'test@example.com',
+        password: 'SecurePass123!',
+        firstName: 'John',
+        lastName: 'Doe'
+      };
+
+      const user = await createUser(userData);
+
+      expect(user).toHaveProperty('id');
+      expect(user.email).toBe(userData.email);
+      expect(user.password).not.toBe(userData.password); // Should be hashed
+    });
+
+    it('should throw error for duplicate email', async () => {
+      const userData = {
+        email: 'existing@example.com',
+        password: 'SecurePass123!',
+        firstName: 'Jane',
+        lastName: 'Doe'
+      };
+
+      await expect(createUser(userData)).rejects.toThrow('Email already exists');
+    });
+  });
+});
+
+// Run tests
+npm test
+npm run test:coverage
+</pre>
+            </div>
+
+            <h3 class="subsection-title">Integration Testing</h3>
+            <div class="code-block">
+<pre>
+// Example: Hotel API Integration Test
+// tests/integration/hotel.api.test.js
+
+const request = require('supertest');
+const app = require('../../src/app');
+
+describe('Hotel API Integration Tests', () => {
+  let authToken;
+
+  beforeAll(async () => {
+    // Login and get auth token
+    const response = await request(app)
+      .post('/api/v1/auth/login')
+      .send({
+        email: 'test@example.com',
+        password: 'password123'
+      });
+
+    authToken = response.body.token;
+  });
+
+  describe('GET /api/v1/hotels', () => {
+    it('should return list of hotels', async () => {
+      const response = await request(app)
+        .get('/api/v1/hotels')
+        .query({ location: 'New York', guests: 2 })
+        .set('Authorization', `Bearer ${authToken}`);
+
+      expect(response.status).toBe(200);
+      expect(response.body).toHaveProperty('hotels');
+      expect(Array.isArray(response.body.hotels)).toBe(true);
+    });
+  });
+
+  describe('POST /api/v1/bookings', () => {
+    it('should create a new booking', async () => {
+      const bookingData = {
+        hotelId: 'hotel-uuid',
+        roomId: 'room-uuid',
+        checkIn: '2024-12-15',
+        checkOut: '2024-12-18',
+        guests: 2
+      };
+
+      const response = await request(app)
+        .post('/api/v1/bookings')
+        .set('Authorization', `Bearer ${authToken}`)
+        .send(bookingData);
+
+      expect(response.status).toBe(201);
+      expect(response.body).toHaveProperty('bookingReference');
+    });
+  });
+});
+</pre>
+            </div>
+
+            <h3 class="subsection-title">Test Commands</h3>
+            <div class="code-block">
+<pre>
+# Run all tests
+npm test
+
+# Run unit tests only
+npm run test:unit
+
+# Run integration tests
+npm run test:integration
+
+# Run e2e tests
+npm run test:e2e
+
+# Generate coverage report
+npm run test:coverage
+
+# Watch mode for development
+npm run test:watch
+</pre>
+            </div>
+        </div>
+
+        <!-- Code Quality -->
+        <div class="section">
+            <h2 class="section-title">5. Code Quality & Standards</h2>
+
+            <h3 class="subsection-title">ESLint Configuration</h3>
+            <div class="code-block">
+<pre>
+// .eslintrc.js
+module.exports = {
+  env: {
+    node: true,
+    es2021: true,
+    jest: true
+  },
+  extends: [
+    'eslint:recommended',
+    'plugin:node/recommended',
+    'prettier'
+  ],
+  parserOptions: {
+    ecmaVersion: 2021,
+    sourceType: 'module'
+  },
+  rules: {
+    'no-console': process.env.NODE_ENV === 'production' ? 'warn' : 'off',
+    'no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
+    'prefer-const': 'error',
+    'no-var': 'error'
+  }
+};
+</pre>
+            </div>
+
+            <h3 class="subsection-title">Prettier Configuration</h3>
+            <div class="code-block">
+<pre>
+// .prettierrc
+{
+  "semi": true,
+  "trailingComma": "es5",
+  "singleQuote": true,
+  "printWidth": 100,
+  "tabWidth": 2,
+  "useTabs": false,
+  "arrowParens": "avoid"
+}
+</pre>
+            </div>
+
+            <h3 class="subsection-title">Code Review Checklist</h3>
+            <div class="info-box">
+                <ul>
+                    <li>✓ Code follows project structure and conventions</li>
+                    <li>✓ All tests pass and coverage meets threshold (80%)</li>
+                    <li>✓ No console.log or debugging code</li>
+                    <li>✓ Error handling is implemented</li>
+                    <li>✓ Input validation is present</li>
+                    <li>✓ Security best practices followed</li>
+                    <li>✓ Documentation/comments added where necessary</li>
+                    <li>✓ No hardcoded values (use environment variables)</li>
+                    <li>✓ Database queries are optimized</li>
+                    <li>✓ API responses follow standard format</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Security Best Practices -->
+        <div class="section">
+            <h2 class="section-title">6. Security Best Practices</h2>
+
+            <h3 class="subsection-title">Authentication Implementation</h3>
+            <div class="code-block">
+<pre>
+// middleware/auth.js
+const jwt = require('jsonwebtoken');
+const { User } = require('../models');
+
+const authenticate = async (req, res, next) => {
+  try {
+    // Get token from header
+    const token = req.header('Authorization')?.replace('Bearer ', '');
+
+    if (!token) {
+      return res.status(401).json({ error: 'Authentication required' });
+    }
+
+    // Verify token
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+
+    // Find user
+    const user = await User.findByPk(decoded.userId);
+
+    if (!user || user.status !== 'active') {
+      return res.status(401).json({ error: 'Invalid authentication' });
+    }
+
+    // Attach user to request
+    req.user = user;
+    req.token = token;
+
+    next();
+  } catch (error) {
+    res.status(401).json({ error: 'Invalid authentication' });
+  }
+};
+
+module.exports = { authenticate };
+</pre>
+            </div>
+
+            <h3 class="subsection-title">Input Validation</h3>
+            <div class="code-block">
+<pre>
+// validators/booking.validator.js
+const Joi = require('joi');
+
+const createBookingSchema = Joi.object({
+  hotelId: Joi.string().uuid().required(),
+  roomId: Joi.string().uuid().required(),
+  checkIn: Joi.date().iso().min('now').required(),
+  checkOut: Joi.date().iso().greater(Joi.ref('checkIn')).required(),
+  guests: Joi.number().integer().min(1).max(10).required(),
+  specialRequests: Joi.string().max(500).optional()
+});
+
+const validateBooking = (req, res, next) => {
+  const { error } = createBookingSchema.validate(req.body);
+
+  if (error) {
+    return res.status(400).json({
+      error: 'Validation error',
+      details: error.details.map(d => d.message)
+    });
+  }
+
+  next();
+};
+
+module.exports = { validateBooking };
+</pre>
+            </div>
+
+            <h3 class="subsection-title">Security Headers</h3>
+            <div class="code-block">
+<pre>
+// middleware/security.js
+const helmet = require('helmet');
+const rateLimit = require('express-rate-limit');
+
+// Security headers
+app.use(helmet());
+
+// Rate limiting
+const limiter = rateLimit({
+  windowMs: 15 * 60 * 1000, // 15 minutes
+  max: 100, // limit each IP to 100 requests per windowMs
+  message: 'Too many requests from this IP'
+});
+
+app.use('/api/', limiter);
+
+// CORS configuration
+const cors = require('cors');
+app.use(cors({
+  origin: process.env.CORS_ORIGINS.split(','),
+  credentials: true
+}));
+
+// Prevent XSS
+const xss = require('xss-clean');
+app.use(xss());
+
+// Prevent NoSQL injection
+const mongoSanitize = require('express-mongo-sanitize');
+app.use(mongoSanitize());
+</pre>
+            </div>
+        </div>
+
+        <!-- Deployment Guide -->
+        <div class="section">
+            <h2 class="section-title">7. Deployment Guide</h2>
+
+            <h3 class="subsection-title">Docker Deployment</h3>
+            <div class="code-block">
+<pre>
+# Build Docker images
+docker-compose -f docker-compose.prod.yml build
+
+# Push to registry
+docker tag booking-system/frontend:latest registry.example.com/booking-frontend:latest
+docker push registry.example.com/booking-frontend:latest
+
+# Deploy to production
+docker-compose -f docker-compose.prod.yml up -d
+
+# Check deployment status
+docker-compose -f docker-compose.prod.yml ps
+
+# View logs
+docker-compose -f docker-compose.prod.yml logs -f service-name
+</pre>
+            </div>
+
+            <h3 class="subsection-title">Kubernetes Deployment</h3>
+            <div class="code-block">
+<pre>
+# Apply Kubernetes configurations
+kubectl apply -f infrastructure/kubernetes/
+
+# Check deployment status
+kubectl get deployments
+kubectl get pods
+kubectl get services
+
+# View logs
+kubectl logs -f deployment/user-service
+
+# Scale deployment
+kubectl scale deployment user-service --replicas=5
+
+# Rolling update
+kubectl set image deployment/user-service user-service=registry.example.com/user-service:v2
+
+# Rollback if needed
+kubectl rollout undo deployment/user-service
+</pre>
+            </div>
+
+            <h3 class="subsection-title">CI/CD Pipeline</h3>
+            <div class="code-block">
+<pre>
+# .github/workflows/ci-cd.yml
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '20'
+      - name: Install dependencies
+        run: npm ci
+      - name: Run linter
+        run: npm run lint
+      - name: Run tests
+        run: npm test
+      - name: Upload coverage
+        uses: codecov/codecov-action@v3
+
+  build-and-deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v3
+      - name: Build Docker image
+        run: docker build -t booking-system:${{ github.sha }} .
+      - name: Push to registry
+        run: |
+          echo ${{ secrets.REGISTRY_PASSWORD }} | docker login -u ${{ secrets.REGISTRY_USERNAME }} --password-stdin
+          docker push booking-system:${{ github.sha }}
+      - name: Deploy to Kubernetes
+        run: kubectl set image deployment/booking-system booking-system=booking-system:${{ github.sha }}
+</pre>
+            </div>
+        </div>
+
+        <!-- Monitoring & Logging -->
+        <div class="section">
+            <h2 class="section-title">8. Monitoring & Logging</h2>
+
+            <h3 class="subsection-title">Application Logging</h3>
+            <div class="code-block">
+<pre>
+// utils/logger.js
+const winston = require('winston');
+
+const logger = winston.createLogger({
+  level: process.env.LOG_LEVEL || 'info',
+  format: winston.format.combine(
+    winston.format.timestamp(),
+    winston.format.errors({ stack: true }),
+    winston.format.json()
+  ),
+  defaultMeta: { service: 'booking-system' },
+  transports: [
+    new winston.transports.File({ filename: 'logs/error.log', level: 'error' }),
+    new winston.transports.File({ filename: 'logs/combined.log' }),
+  ],
+});
+
+if (process.env.NODE_ENV !== 'production') {
+  logger.add(new winston.transports.Console({
+    format: winston.format.simple(),
+  }));
+}
+
+module.exports = logger;
+
+// Usage
+logger.info('User logged in', { userId: user.id });
+logger.error('Payment failed', { error: err.message, bookingId });
+</pre>
+            </div>
+
+            <h3 class="subsection-title">Performance Monitoring</h3>
+            <div class="info-box">
+                <strong>Monitoring Tools:</strong>
+                <ul>
+                    <li><strong>Prometheus:</strong> Metrics collection</li>
+                    <li><strong>Grafana:</strong> Metrics visualization</li>
+                    <li><strong>ELK Stack:</strong> Log aggregation and analysis</li>
+                    <li><strong>Sentry:</strong> Error tracking</li>
+                    <li><strong>New Relic / DataDog:</strong> APM monitoring</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Troubleshooting -->
+        <div class="section">
+            <h2 class="section-title">9. Troubleshooting Guide</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Issue</th>
+                        <th>Possible Cause</th>
+                        <th>Solution</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Database connection error</td>
+                        <td>Wrong credentials or DB not running</td>
+                        <td>Check .env file, ensure PostgreSQL is running</td>
+                    </tr>
+                    <tr>
+                        <td>JWT token invalid</td>
+                        <td>Token expired or wrong secret</td>
+                        <td>Verify JWT_SECRET matches, refresh token</td>
+                    </tr>
+                    <tr>
+                        <td>API 502 Bad Gateway</td>
+                        <td>Service not running or crashed</td>
+                        <td>Check service logs, restart service</td>
+                    </tr>
+                    <tr>
+                        <td>High response time</td>
+                        <td>Database query not optimized</td>
+                        <td>Add indexes, use caching, optimize queries</td>
+                    </tr>
+                    <tr>
+                        <td>Payment processing fails</td>
+                        <td>Invalid Stripe credentials</td>
+                        <td>Verify Stripe API keys in environment</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="warning-box">
+                <strong>Common Debug Commands:</strong>
+                <pre style="margin-top: 10px;">
+# Check service status
+docker-compose ps
+
+# View service logs
+docker-compose logs -f service-name
+
+# Check database connectivity
+docker exec -it postgres psql -U postgres -d booking_db
+
+# Clear Redis cache
+docker exec -it redis redis-cli FLUSHALL
+
+# Restart specific service
+docker-compose restart user-service
+                </pre>
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>

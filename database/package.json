@@ -1,0 +1,24 @@
+{
+  "name": "hotelbook-database-seeder",
+  "version": "1.0.0",
+  "description": "Mock data seeder for Hotel & Restaurant Booking System (India)",
+  "main": "seed-all.js",
+  "scripts": {
+    "seed": "node seed-all.js",
+    "seed:hotels": "node seed-hotels-india.js",
+    "seed:restaurants": "node seed-restaurants-india.js"
+  },
+  "keywords": [
+    "mongodb",
+    "seeder",
+    "mock-data",
+    "hotels",
+    "restaurants",
+    "india"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "mongoose": "^7.0.0"
+  }
+}

@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Architecture & Technical Design</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        .header {
+            text-align: center;
+            padding: 30px 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 8px;
+            margin-bottom: 40px;
+        }
+        .header h1 { font-size: 2.5em; margin-bottom: 10px; }
+        .section { margin-bottom: 40px; }
+        .section-title {
+            font-size: 2em;
+            color: #667eea;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+        .subsection-title {
+            font-size: 1.5em;
+            color: #764ba2;
+            margin: 25px 0 15px 0;
+        }
+        .arch-diagram {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border: 2px solid #667eea;
+            font-family: monospace;
+            overflow-x: auto;
+        }
+        .layer {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 4px solid #667eea;
+            border-radius: 4px;
+        }
+        .layer h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        .component-box {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 10px 20px;
+            margin: 5px;
+            border-radius: 5px;
+            font-size: 0.9em;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        tbody tr:hover { background: #f8f9fa; }
+        .tech-stack-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        .tech-stack-card h4 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+        .info-box {
+            background: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        .warning-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        ul { margin-left: 20px; margin-top: 10px; }
+        li { margin: 8px 0; }
+        pre { white-space: pre-wrap; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>System Architecture & Technical Design</h1>
+            <p>Hotel & Restaurant Booking System - Phase 1</p>
+        </div>
+
+        <!-- Architecture Overview -->
+        <div class="section">
+            <h2 class="section-title">1. High-Level Architecture</h2>
+
+            <div class="info-box">
+                <strong>Architecture Pattern:</strong> Microservices Architecture with Event-Driven Design<br>
+                <strong>Deployment:</strong> Cloud-Native (AWS/Azure/GCP)<br>
+                <strong>Scalability:</strong> Horizontal scaling with auto-scaling groups<br>
+                <strong>Availability:</strong> Multi-AZ deployment with 99.9% uptime target
+            </div>
+
+            <div class="arch-diagram">
+<pre>
+┌─────────────────────────────────────────────────────────────────────────┐
+│                         CLIENT LAYER (PRESENTATION)                      │
+├─────────────────────────────────────────────────────────────────────────┤
+│  Web App (React/Next.js)  │  Mobile PWA  │  Native Apps (iOS/Android)  │
+└────────────────────┬────────────────────────────────────────────────────┘
+                     │
+                     ↓
+┌─────────────────────────────────────────────────────────────────────────┐
+│                           API GATEWAY LAYER                              │
+├─────────────────────────────────────────────────────────────────────────┤
+│  • Authentication & Authorization      • Rate Limiting                   │
+│  • Load Balancing                      • Request Routing                 │
+│  • SSL/TLS Termination                 • API Versioning                  │
+└────────────────────┬────────────────────────────────────────────────────┘
+                     │
+                     ↓
+┌─────────────────────────────────────────────────────────────────────────┐
+│                       MICROSERVICES LAYER (BFF)                          │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                           │
+│  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐   │
+│  │   User      │  │   Hotel     │  │ Restaurant  │  │  Booking    │   │
+│  │  Service    │  │  Service    │  │  Service    │  │  Service    │   │
+│  └─────────────┘  └─────────────┘  └─────────────┘  └─────────────┘   │
+│                                                                           │
+│  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐   │
+│  │  Payment    │  │    Email    │  │     SMS     │  │   Search    │   │
+│  │  Service    │  │  Service    │  │  Service    │  │  Service    │   │
+│  └─────────────┘  └─────────────┘  └─────────────┘  └─────────────┘   │
+│                                                                           │
+│  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐   │
+│  │   Review    │  │  Analytics  │  │     AI      │  │   Loyalty   │   │
+│  │  Service    │  │  Service    │  │  Service    │  │  Service    │   │
+│  └─────────────┘  └─────────────┘  └─────────────┘  └─────────────┘   │
+│                                                                           │
+└────────────────────┬────────────────────────────────────────────────────┘
+                     │
+                     ↓
+┌─────────────────────────────────────────────────────────────────────────┐
+│                        MESSAGE QUEUE / EVENT BUS                         │
+├─────────────────────────────────────────────────────────────────────────┤
+│  Apache Kafka / RabbitMQ / AWS SQS + SNS                                │
+│  • Event Sourcing  • Async Processing  • Service Communication          │
+└────────────────────┬────────────────────────────────────────────────────┘
+                     │
+                     ↓
+┌─────────────────────────────────────────────────────────────────────────┐
+│                          DATA LAYER                                      │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                           │
+│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐  ┌────────────┐ │
+│  │  PostgreSQL  │  │   MongoDB    │  │    Redis     │  │Elasticsearch│ │
+│  │ (Relational) │  │  (NoSQL)     │  │   (Cache)    │  │  (Search)  │ │
+│  └──────────────┘  └──────────────┘  └──────────────┘  └────────────┘ │
+│                                                                           │
+└────────────────────┬────────────────────────────────────────────────────┘
+                     │
+                     ↓
+┌─────────────────────────────────────────────────────────────────────────┐
+│                      INFRASTRUCTURE LAYER                                │
+├─────────────────────────────────────────────────────────────────────────┤
+│  • Docker Containers        • Kubernetes Orchestration                   │
+│  • CI/CD Pipeline           • Monitoring & Logging (Prometheus, ELK)    │
+│  • Auto-scaling             • Backup & Disaster Recovery                 │
+└─────────────────────────────────────────────────────────────────────────┘
+</pre>
+            </div>
+        </div>
+
+        <!-- Microservices Details -->
+        <div class="section">
+            <h2 class="section-title">2. Microservices Architecture</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Service</th>
+                        <th>Responsibility</th>
+                        <th>Technology</th>
+                        <th>Database</th>
+                        <th>Port</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>User Service</strong></td>
+                        <td>Authentication, authorization, profile management</td>
+                        <td>Node.js + Express</td>
+                        <td>PostgreSQL</td>
+                        <td>3001</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Hotel Service</strong></td>
+                        <td>Hotel listings, room management, availability</td>
+                        <td>Node.js + Express</td>
+                        <td>PostgreSQL + Redis</td>
+                        <td>3002</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Restaurant Service</strong></td>
+                        <td>Restaurant listings, table management, menus</td>
+                        <td>Node.js + Express</td>
+                        <td>PostgreSQL + Redis</td>
+                        <td>3003</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Booking Service</strong></td>
+                        <td>Booking creation, modification, cancellation</td>
+                        <td>Node.js + Express</td>
+                        <td>PostgreSQL</td>
+                        <td>3004</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Payment Service</strong></td>
+                        <td>Payment processing, refunds, invoices</td>
+                        <td>Node.js + Express</td>
+                        <td>PostgreSQL</td>
+                        <td>3005</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Search Service</strong></td>
+                        <td>Full-text search, filtering, recommendations</td>
+                        <td>Python + FastAPI</td>
+                        <td>Elasticsearch</td>
+                        <td>3006</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Review Service</strong></td>
+                        <td>User reviews, ratings, moderation</td>
+                        <td>Node.js + Express</td>
+                        <td>MongoDB</td>
+                        <td>3007</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Notification Service</strong></td>
+                        <td>Email, SMS, push notifications</td>
+                        <td>Node.js + Express</td>
+                        <td>Redis (Queue)</td>
+                        <td>3008</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Analytics Service</strong></td>
+                        <td>Data analytics, reporting, dashboards</td>
+                        <td>Python + Django</td>
+                        <td>PostgreSQL + MongoDB</td>
+                        <td>3009</td>
+                    </tr>
+                    <tr>
+                        <td><strong>AI/ML Service</strong></td>
+                        <td>Recommendations, pricing, predictions</td>
+                        <td>Python + Flask</td>
+                        <td>MongoDB</td>
+                        <td>3010</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Loyalty Service</strong></td>
+                        <td>Points, rewards, membership tiers</td>
+                        <td>Node.js + Express</td>
+                        <td>PostgreSQL</td>
+                        <td>3011</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Media Service</strong></td>
+                        <td>Image/video upload, processing, CDN</td>
+                        <td>Node.js + Express</td>
+                        <td>S3 + MongoDB</td>
+                        <td>3012</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Technology Stack -->
+        <div class="section">
+            <h2 class="section-title">3. Technology Stack Details</h2>
+
+            <div class="tech-stack-card">
+                <h4>Frontend Technologies</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Technology</th>
+                            <th>Purpose</th>
+                            <th>Version</th>
+                            <th>Justification</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>React 18</strong></td>
+                            <td>UI Library</td>
+                            <td>18.3+</td>
+                            <td>Component-based, virtual DOM, large ecosystem</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Next.js 14</strong></td>
+                            <td>React Framework</td>
+                            <td>14.2+</td>
+                            <td>SSR, SSG, API routes, SEO optimization</td>
+                        </tr>
+                        <tr>
+                            <td><strong>TypeScript</strong></td>
+                            <td>Type Safety</td>
+                            <td>5.4+</td>
+                            <td>Better code quality, fewer runtime errors</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Tailwind CSS</strong></td>
+                            <td>Styling</td>
+                            <td>3.4+</td>
+                            <td>Utility-first, responsive, customizable</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Redux Toolkit</strong></td>
+                            <td>State Management</td>
+                            <td>2.2+</td>
+                            <td>Predictable state, DevTools, middleware</td>
+                        </tr>
+                        <tr>
+                            <td><strong>React Query</strong></td>
+                            <td>Data Fetching</td>
+                            <td>5.0+</td>
+                            <td>Caching, synchronization, background updates</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Material-UI</strong></td>
+                            <td>UI Components</td>
+                            <td>5.15+</td>
+                            <td>Pre-built components, accessibility, theming</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Framer Motion</strong></td>
+                            <td>Animations</td>
+                            <td>11.0+</td>
+                            <td>Smooth animations, gestures, transitions</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="tech-stack-card">
+                <h4>Backend Technologies</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Technology</th>
+                            <th>Purpose</th>
+                            <th>Version</th>
+                            <th>Justification</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Node.js</strong></td>
+                            <td>Runtime</td>
+                            <td>20 LTS</td>
+                            <td>Non-blocking I/O, JavaScript everywhere</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Express.js</strong></td>
+                            <td>Web Framework</td>
+                            <td>4.19+</td>
+                            <td>Minimal, flexible, robust routing</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Python</strong></td>
+                            <td>AI/Analytics</td>
+                            <td>3.11+</td>
+                            <td>ML libraries, data processing</td>
+                        </tr>
+                        <tr>
+                            <td><strong>FastAPI</strong></td>
+                            <td>Python Framework</td>
+                            <td>0.110+</td>
+                            <td>Fast, automatic docs, async support</td>
+                        </tr>
+                        <tr>
+                            <td><strong>GraphQL</strong></td>
+                            <td>API Query Language</td>
+                            <td>16.0+</td>
+                            <td>Flexible queries, single endpoint</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Apollo Server</strong></td>
+                            <td>GraphQL Server</td>
+                            <td>4.0+</td>
+                            <td>Schema stitching, caching, subscriptions</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Socket.io</strong></td>
+                            <td>WebSockets</td>
+                            <td>4.7+</td>
+                            <td>Real-time bidirectional communication</td>
+                        </tr>
+                        <tr>
+                            <td><strong>JWT</strong></td>
+                            <td>Authentication</td>
+                            <td>9.0+</td>
+                            <td>Stateless, secure, scalable auth</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="tech-stack-card">
+                <h4>Database Technologies</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Technology</th>
+                            <th>Purpose</th>
+                            <th>Version</th>
+                            <th>Use Cases</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>PostgreSQL</strong></td>
+                            <td>Primary Database</td>
+                            <td>16+</td>
+                            <td>Users, bookings, transactions, structured data</td>
+                        </tr>
+                        <tr>
+                            <td><strong>MongoDB</strong></td>
+                            <td>NoSQL Database</td>
+                            <td>7.0+</td>
+                            <td>Reviews, logs, unstructured data</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Redis</strong></td>
+                            <td>In-Memory Cache</td>
+                            <td>7.2+</td>
+                            <td>Session storage, caching, rate limiting</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Elasticsearch</strong></td>
+                            <td>Search Engine</td>
+                            <td>8.13+</td>
+                            <td>Full-text search, analytics, logging</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Prisma</strong></td>
+                            <td>ORM</td>
+                            <td>5.0+</td>
+                            <td>Type-safe database access, migrations</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="tech-stack-card">
+                <h4>DevOps & Infrastructure</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Technology</th>
+                            <th>Purpose</th>
+                            <th>Version</th>
+                            <th>Features</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Docker</strong></td>
+                            <td>Containerization</td>
+                            <td>25.0+</td>
+                            <td>Consistent environments, isolation</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Kubernetes</strong></td>
+                            <td>Orchestration</td>
+                            <td>1.29+</td>
+                            <td>Auto-scaling, self-healing, load balancing</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Terraform</strong></td>
+                            <td>IaC</td>
+                            <td>1.7+</td>
+                            <td>Infrastructure as code, version control</td>
+                        </tr>
+                        <tr>
+                            <td><strong>GitHub Actions</strong></td>
+                            <td>CI/CD</td>
+                            <td>Latest</td>
+                            <td>Automated testing, deployment</td>
+                        </tr>
+                        <tr>
+                            <td><strong>NGINX</strong></td>
+                            <td>Web Server</td>
+                            <td>1.25+</td>
+                            <td>Reverse proxy, load balancing</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Prometheus</strong></td>
+                            <td>Monitoring</td>
+                            <td>2.51+</td>
+                            <td>Metrics collection, alerting</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Grafana</strong></td>
+                            <td>Visualization</td>
+                            <td>10.4+</td>
+                            <td>Dashboards, analytics visualization</td>
+                        </tr>
+                        <tr>
+                            <td><strong>ELK Stack</strong></td>
+                            <td>Logging</td>
+                            <td>8.13+</td>
+                            <td>Centralized logging, analysis</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="tech-stack-card">
+                <h4>Third-Party Services</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Service</th>
+                            <th>Purpose</th>
+                            <th>Provider</th>
+                            <th>Monthly Cost</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Stripe</strong></td>
+                            <td>Payment Gateway</td>
+                            <td>Stripe</td>
+                            <td>2.9% + $0.30 per transaction</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Twilio</strong></td>
+                            <td>SMS Notifications</td>
+                            <td>Twilio</td>
+                            <td>$50-200</td>
+                        </tr>
+                        <tr>
+                            <td><strong>SendGrid</strong></td>
+                            <td>Email Service</td>
+                            <td>SendGrid</td>
+                            <td>$30-100</td>
+                        </tr>
+                        <tr>
+                            <td><strong>AWS S3</strong></td>
+                            <td>File Storage</td>
+                            <td>AWS</td>
+                            <td>$50-200</td>
+                        </tr>
+                        <tr>
+                            <td><strong>CloudFront</strong></td>
+                            <td>CDN</td>
+                            <td>AWS</td>
+                            <td>$50-150</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Google Maps</strong></td>
+                            <td>Maps & Location</td>
+                            <td>Google</td>
+                            <td>$100-300</td>
+                        </tr>
+                        <tr>
+                            <td><strong>OpenAI API</strong></td>
+                            <td>AI Features</td>
+                            <td>OpenAI</td>
+                            <td>$50-200</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sentry</strong></td>
+                            <td>Error Tracking</td>
+                            <td>Sentry</td>
+                            <td>$30-100</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- API Design -->
+        <div class="section">
+            <h2 class="section-title">4. API Architecture</h2>
+
+            <h3 class="subsection-title">RESTful API Endpoints</h3>
+
+            <div class="code-block">
+<pre>
+# User Service API
+POST   /api/v1/auth/register              - Register new user
+POST   /api/v1/auth/login                 - User login
+POST   /api/v1/auth/logout                - User logout
+POST   /api/v1/auth/refresh-token         - Refresh JWT token
+POST   /api/v1/auth/forgot-password       - Request password reset
+POST   /api/v1/auth/reset-password        - Reset password
+GET    /api/v1/users/profile              - Get user profile
+PUT    /api/v1/users/profile              - Update user profile
+GET    /api/v1/users/bookings             - Get user bookings
+DELETE /api/v1/users/account              - Delete account
+
+# Hotel Service API
+GET    /api/v1/hotels                     - Search hotels
+GET    /api/v1/hotels/:id                 - Get hotel details
+GET    /api/v1/hotels/:id/rooms           - Get available rooms
+GET    /api/v1/hotels/:id/reviews         - Get hotel reviews
+POST   /api/v1/hotels                     - Create hotel (admin)
+PUT    /api/v1/hotels/:id                 - Update hotel (admin)
+DELETE /api/v1/hotels/:id                 - Delete hotel (admin)
+GET    /api/v1/hotels/:id/availability    - Check availability
+
+# Restaurant Service API
+GET    /api/v1/restaurants                - Search restaurants
+GET    /api/v1/restaurants/:id            - Get restaurant details
+GET    /api/v1/restaurants/:id/menu       - Get menu
+GET    /api/v1/restaurants/:id/availability - Check table availability
+POST   /api/v1/restaurants                - Create restaurant (admin)
+PUT    /api/v1/restaurants/:id            - Update restaurant (admin)
+
+# Booking Service API
+POST   /api/v1/bookings/hotel             - Create hotel booking
+POST   /api/v1/bookings/restaurant        - Create restaurant booking
+GET    /api/v1/bookings/:id               - Get booking details
+PUT    /api/v1/bookings/:id               - Modify booking
+DELETE /api/v1/bookings/:id               - Cancel booking
+GET    /api/v1/bookings                   - List all bookings
+
+# Payment Service API
+POST   /api/v1/payments/process           - Process payment
+GET    /api/v1/payments/:id               - Get payment details
+POST   /api/v1/payments/refund            - Process refund
+GET    /api/v1/payments/invoice/:id       - Download invoice
+GET    /api/v1/payments/history           - Payment history
+
+# Review Service API
+POST   /api/v1/reviews                    - Create review
+GET    /api/v1/reviews/:id                - Get review
+PUT    /api/v1/reviews/:id                - Update review
+DELETE /api/v1/reviews/:id                - Delete review
+GET    /api/v1/reviews/hotel/:hotelId     - Get hotel reviews
+GET    /api/v1/reviews/restaurant/:restId - Get restaurant reviews
+
+# Search Service API
+GET    /api/v1/search                     - Universal search
+GET    /api/v1/search/hotels              - Search hotels
+GET    /api/v1/search/restaurants         - Search restaurants
+GET    /api/v1/search/suggestions         - Auto-complete suggestions
+
+# Analytics Service API
+GET    /api/v1/analytics/dashboard        - Admin dashboard
+GET    /api/v1/analytics/revenue          - Revenue reports
+GET    /api/v1/analytics/bookings         - Booking analytics
+GET    /api/v1/analytics/users            - User analytics
+POST   /api/v1/analytics/export           - Export reports
+</pre>
+            </div>
+
+            <h3 class="subsection-title">GraphQL Schema Example</h3>
+
+            <div class="code-block">
+<pre>
+type User {
+  id: ID!
+  email: String!
+  firstName: String!
+  lastName: String!
+  phone: String
+  avatar: String
+  bookings: [Booking!]!
+  reviews: [Review!]!
+  loyaltyPoints: Int
+  createdAt: DateTime!
+}
+
+type Hotel {
+  id: ID!
+  name: String!
+  description: String
+  address: Address!
+  rating: Float
+  priceRange: String
+  amenities: [String!]!
+  images: [Image!]!
+  rooms: [Room!]!
+  reviews: [Review!]!
+  availability: Boolean
+}
+
+type Room {
+  id: ID!
+  hotelId: ID!
+  name: String!
+  type: RoomType!
+  capacity: Int!
+  price: Float!
+  amenities: [String!]!
+  images: [Image!]!
+  available: Boolean!
+}
+
+type Restaurant {
+  id: ID!
+  name: String!
+  description: String
+  cuisine: [String!]!
+  address: Address!
+  rating: Float
+  priceRange: String
+  menu: Menu
+  images: [Image!]!
+  reviews: [Review!]!
+  availability: TableAvailability
+}
+
+type Booking {
+  id: ID!
+  userId: ID!
+  type: BookingType!
+  status: BookingStatus!
+  checkIn: DateTime
+  checkOut: DateTime
+  guests: Int
+  totalPrice: Float!
+  payment: Payment
+  createdAt: DateTime!
+}
+
+type Query {
+  user(id: ID!): User
+  hotel(id: ID!): Hotel
+  searchHotels(filters: HotelSearchInput!): [Hotel!]!
+  restaurant(id: ID!): Restaurant
+  searchRestaurants(filters: RestaurantSearchInput!): [Restaurant!]!
+  booking(id: ID!): Booking
+  userBookings(userId: ID!): [Booking!]!
+}
+
+type Mutation {
+  register(input: RegisterInput!): AuthPayload!
+  login(email: String!, password: String!): AuthPayload!
+  createHotelBooking(input: HotelBookingInput!): Booking!
+  createRestaurantBooking(input: RestaurantBookingInput!): Booking!
+  cancelBooking(id: ID!): Booking!
+  createReview(input: ReviewInput!): Review!
+  processPayment(input: PaymentInput!): Payment!
+}
+
+type Subscription {
+  bookingStatusChanged(bookingId: ID!): Booking!
+  newReview(hotelId: ID!): Review!
+}
+</pre>
+            </div>
+        </div>
+
+        <!-- Security Architecture -->
+        <div class="section">
+            <h2 class="section-title">5. Security Architecture</h2>
+
+            <div class="layer">
+                <h4>Authentication & Authorization</h4>
+                <ul>
+                    <li><strong>JWT (JSON Web Tokens):</strong> Stateless authentication with access & refresh tokens</li>
+                    <li><strong>Access Token Expiry:</strong> 15 minutes</li>
+                    <li><strong>Refresh Token Expiry:</strong> 7 days</li>
+                    <li><strong>OAuth 2.0:</strong> Social login (Google, Facebook, Apple)</li>
+                    <li><strong>RBAC:</strong> Role-based access control (Guest, User, Manager, Admin)</li>
+                    <li><strong>2FA:</strong> Two-factor authentication via SMS/Email</li>
+                </ul>
+            </div>
+
+            <div class="layer">
+                <h4>Data Protection</h4>
+                <ul>
+                    <li><strong>Encryption at Rest:</strong> AES-256 encryption for sensitive data</li>
+                    <li><strong>Encryption in Transit:</strong> TLS 1.3 for all communications</li>
+                    <li><strong>Password Hashing:</strong> Bcrypt with salt rounds = 12</li>
+                    <li><strong>PII Protection:</strong> Encryption for personal identifiable information</li>
+                    <li><strong>Payment Data:</strong> PCI-DSS Level 1 compliance, tokenization</li>
+                </ul>
+            </div>
+
+            <div class="layer">
+                <h4>API Security</h4>
+                <ul>
+                    <li><strong>Rate Limiting:</strong> 100 requests/minute per IP</li>
+                    <li><strong>CORS:</strong> Whitelist allowed origins</li>
+                    <li><strong>Input Validation:</strong> Schema validation on all inputs</li>
+                    <li><strong>SQL Injection Prevention:</strong> Parameterized queries, ORM</li>
+                    <li><strong>XSS Prevention:</strong> Content Security Policy, output encoding</li>
+                    <li><strong>CSRF Protection:</strong> CSRF tokens for state-changing operations</li>
+                    <li><strong>API Keys:</strong> For third-party integrations</li>
+                </ul>
+            </div>
+
+            <div class="layer">
+                <h4>Infrastructure Security</h4>
+                <ul>
+                    <li><strong>WAF:</strong> Web Application Firewall (AWS WAF / Cloudflare)</li>
+                    <li><strong>DDoS Protection:</strong> CloudFlare / AWS Shield</li>
+                    <li><strong>VPC:</strong> Isolated network for backend services</li>
+                    <li><strong>Security Groups:</strong> Firewall rules for each service</li>
+                    <li><strong>Secrets Management:</strong> AWS Secrets Manager / HashiCorp Vault</li>
+                    <li><strong>Audit Logs:</strong> CloudTrail for all AWS operations</li>
+                </ul>
+            </div>
+
+            <div class="warning-box">
+                <strong>Security Best Practices:</strong>
+                <ul style="margin-top: 10px;">
+                    <li>Regular security audits and penetration testing (quarterly)</li>
+                    <li>Dependency scanning for vulnerabilities (Snyk, npm audit)</li>
+                    <li>Security headers (HSTS, X-Frame-Options, etc.)</li>
+                    <li>Regular backups with encryption</li>
+                    <li>Incident response plan and documentation</li>
+                    <li>GDPR and data privacy compliance</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Scalability & Performance -->
+        <div class="section">
+            <h2 class="section-title">6. Scalability & Performance Strategy</h2>
+
+            <div class="layer">
+                <h4>Horizontal Scaling</h4>
+                <ul>
+                    <li><strong>Auto-scaling Groups:</strong> Scale based on CPU/memory usage</li>
+                    <li><strong>Load Balancers:</strong> Distribute traffic across instances</li>
+                    <li><strong>Stateless Services:</strong> Enable easy horizontal scaling</li>
+                    <li><strong>Database Read Replicas:</strong> Scale read operations</li>
+                </ul>
+            </div>
+
+            <div class="layer">
+                <h4>Caching Strategy</h4>
+                <ul>
+                    <li><strong>Redis Cache:</strong> API responses, session data, frequently accessed data</li>
+                    <li><strong>CDN Caching:</strong> Static assets (images, CSS, JS) via CloudFront</li>
+                    <li><strong>Browser Caching:</strong> Cache-Control headers for static resources</li>
+                    <li><strong>Query Result Caching:</strong> Cache expensive database queries</li>
+                    <li><strong>Cache Invalidation:</strong> Event-driven cache invalidation strategy</li>
+                </ul>
+            </div>
+
+            <div class="layer">
+                <h4>Database Optimization</h4>
+                <ul>
+                    <li><strong>Indexing:</strong> Proper indexes on frequently queried columns</li>
+                    <li><strong>Connection Pooling:</strong> Reuse database connections</li>
+                    <li><strong>Partitioning:</strong> Table partitioning for large datasets</li>
+                    <li><strong>Query Optimization:</strong> Analyze and optimize slow queries</li>
+                    <li><strong>Sharding:</strong> Horizontal database partitioning if needed</li>
+                </ul>
+            </div>
+
+            <div class="layer">
+                <h4>Performance Targets</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Metric</th>
+                            <th>Target</th>
+                            <th>Critical Threshold</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Page Load Time (Web)</td>
+                            <td>&lt; 2 seconds</td>
+                            <td>&lt; 3 seconds</td>
+                        </tr>
+                        <tr>
+                            <td>API Response Time</td>
+                            <td>&lt; 100ms</td>
+                            <td>&lt; 200ms</td>
+                        </tr>
+                        <tr>
+                            <td>Search Query Time</td>
+                            <td>&lt; 150ms</td>
+                            <td>&lt; 300ms</td>
+                        </tr>
+                        <tr>
+                            <td>Database Query Time</td>
+                            <td>&lt; 50ms</td>
+                            <td>&lt; 100ms</td>
+                        </tr>
+                        <tr>
+                            <td>Concurrent Users</td>
+                            <td>10,000+</td>
+                            <td>5,000 minimum</td>
+                        </tr>
+                        <tr>
+                            <td>System Uptime</td>
+                            <td>99.9%</td>
+                            <td>99.5% minimum</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Deployment Architecture -->
+        <div class="section">
+            <h2 class="section-title">7. Deployment Architecture</h2>
+
+            <div class="arch-diagram">
+<pre>
+┌────────────────────────────────────────────────────────────────┐
+│                      PRODUCTION ENVIRONMENT                     │
+├────────────────────────────────────────────────────────────────┤
+│                                                                 │
+│  ┌──────────────┐      ┌──────────────┐      ┌──────────────┐│
+│  │   Region 1   │      │   Region 2   │      │   Region 3   ││
+│  │  (Primary)   │      │  (Backup)    │      │  (DR Site)   ││
+│  │              │      │              │      │              ││
+│  │  Multi-AZ    │◄────►│  Multi-AZ    │◄────►│  Multi-AZ    ││
+│  │  Deployment  │      │  Deployment  │      │  Deployment  ││
+│  │              │      │              │      │              ││
+│  └──────────────┘      └──────────────┘      └──────────────┘│
+│                                                                 │
+└────────────────────────────────────────────────────────────────┘
+
+┌────────────────────────────────────────────────────────────────┐
+│                    KUBERNETES CLUSTER SETUP                     │
+├────────────────────────────────────────────────────────────────┤
+│                                                                 │
+│  Master Nodes (3)                                              │
+│  ┌──────────┐  ┌──────────┐  ┌──────────┐                    │
+│  │  Master1 │  │  Master2 │  │  Master3 │                    │
+│  └──────────┘  └──────────┘  └──────────┘                    │
+│                                                                 │
+│  Worker Nodes (Auto-scaling: 5-20 nodes)                      │
+│  ┌──────────┐  ┌──────────┐  ┌──────────┐  ┌──────────┐     │
+│  │  Node 1  │  │  Node 2  │  │  Node 3  │  │   ...    │     │
+│  │          │  │          │  │          │  │          │     │
+│  │ Pods:    │  │ Pods:    │  │ Pods:    │  │ Pods:    │     │
+│  │ - User   │  │ - Hotel  │  │ - Booking│  │ - Payment│     │
+│  │ - Search │  │ - Rest.  │  │ - Review │  │ - AI     │     │
+│  └──────────┘  └──────────┘  └──────────┘  └──────────┘     │
+│                                                                 │
+└────────────────────────────────────────────────────────────────┘
+
+┌────────────────────────────────────────────────────────────────┐
+│                      CI/CD PIPELINE                             │
+├────────────────────────────────────────────────────────────────┤
+│                                                                 │
+│  Developer → GitHub → GitHub Actions → Build → Test →         │
+│  Docker Build → Push to ECR → Deploy to K8s → Health Check    │
+│                                                                 │
+│  Environments: Dev → Staging → UAT → Production               │
+│                                                                 │
+└────────────────────────────────────────────────────────────────┘
+</pre>
+            </div>
+
+            <h3 class="subsection-title">Environment Configuration</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Environment</th>
+                        <th>Purpose</th>
+                        <th>Infrastructure</th>
+                        <th>Deployment</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Development</strong></td>
+                        <td>Active development</td>
+                        <td>Local Docker / Shared Dev Server</td>
+                        <td>Manual / On commit</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Staging</strong></td>
+                        <td>Integration testing</td>
+                        <td>AWS ECS / K8s (1 cluster)</td>
+                        <td>Auto-deploy on merge to develop</td>
+                    </tr>
+                    <tr>
+                        <td><strong>UAT</strong></td>
+                        <td>User acceptance</td>
+                        <td>AWS ECS / K8s (1 cluster)</td>
+                        <td>Manual trigger</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Production</strong></td>
+                        <td>Live system</td>
+                        <td>AWS EKS (Multi-region, Multi-AZ)</td>
+                        <td>Manual approval + auto-deploy</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</body>
+</html>

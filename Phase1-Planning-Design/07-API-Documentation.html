@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Documentation - Hotel & Restaurant Booking System</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        .header {
+            text-align: center;
+            padding: 30px 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 8px;
+            margin-bottom: 40px;
+        }
+        .header h1 { font-size: 2.5em; margin-bottom: 10px; }
+        .section { margin-bottom: 40px; }
+        .section-title {
+            font-size: 2em;
+            color: #667eea;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+        .subsection-title {
+            font-size: 1.5em;
+            color: #764ba2;
+            margin: 25px 0 15px 0;
+        }
+        .endpoint {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #667eea;
+        }
+        .method {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-weight: bold;
+            margin-right: 10px;
+            color: white;
+        }
+        .method-get { background: #28a745; }
+        .method-post { background: #007bff; }
+        .method-put { background: #ffc107; color: #333; }
+        .method-delete { background: #dc3545; }
+        .method-patch { background: #17a2b8; }
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85em;
+        }
+        .info-box {
+            background: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        .warning-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        .success-box {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: white;
+        }
+        thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+            font-size: 0.9em;
+        }
+        tbody tr:hover { background: #f8f9fa; }
+        .param-required { color: #dc3545; font-weight: bold; }
+        .param-optional { color: #6c757d; }
+        ul { margin-left: 20px; margin-top: 10px; }
+        li { margin: 8px 0; }
+        pre { white-space: pre-wrap; }
+        .status-code {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-weight: bold;
+            font-size: 0.9em;
+            margin: 2px;
+        }
+        .status-200 { background: #d4edda; color: #155724; }
+        .status-201 { background: #d4edda; color: #155724; }
+        .status-400 { background: #f8d7da; color: #721c24; }
+        .status-401 { background: #f8d7da; color: #721c24; }
+        .status-403 { background: #f8d7da; color: #721c24; }
+        .status-404 { background: #f8d7da; color: #721c24; }
+        .status-500 { background: #f8d7da; color: #721c24; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>API Documentation</h1>
+            <p>Hotel & Restaurant Booking System - REST API v1.0</p>
+        </div>
+
+        <!-- API Overview -->
+        <div class="section">
+            <h2 class="section-title">1. API Overview</h2>
+
+            <div class="info-box">
+                <strong>Base URL:</strong> <code>https://api.bookingsystem.com/api/v1</code><br>
+                <strong>Protocol:</strong> HTTPS only<br>
+                <strong>Content-Type:</strong> application/json<br>
+                <strong>Authentication:</strong> JWT Bearer Token<br>
+                <strong>Rate Limit:</strong> 100 requests per minute per IP
+            </div>
+
+            <h3 class="subsection-title">Authentication</h3>
+            <p>Most API endpoints require authentication. Include the JWT token in the Authorization header:</p>
+            <div class="code-block">
+<pre>
+Authorization: Bearer {your_access_token}
+</pre>
+            </div>
+
+            <h3 class="subsection-title">Standard Response Format</h3>
+            <div class="code-block">
+<pre>
+// Success Response
+{
+  "success": true,
+  "data": {
+    // Response data here
+  },
+  "message": "Operation successful",
+  "timestamp": "2024-12-13T10:30:00Z"
+}
+
+// Error Response
+{
+  "success": false,
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "Invalid input data",
+    "details": [
+      {
+        "field": "email",
+        "message": "Email is required"
+      }
+    ]
+  },
+  "timestamp": "2024-12-13T10:30:00Z"
+}
+</pre>
+            </div>
+
+            <h3 class="subsection-title">HTTP Status Codes</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Code</th>
+                        <th>Name</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="status-code status-200">200</span></td>
+                        <td>OK</td>
+                        <td>Request successful</td>
+                    </tr>
+                    <tr>
+                        <td><span class="status-code status-201">201</span></td>
+                        <td>Created</td>
+                        <td>Resource created successfully</td>
+                    </tr>
+                    <tr>
+                        <td><span class="status-code status-400">400</span></td>
+                        <td>Bad Request</td>
+                        <td>Invalid request data</td>
+                    </tr>
+                    <tr>
+                        <td><span class="status-code status-401">401</span></td>
+                        <td>Unauthorized</td>
+                        <td>Authentication required</td>
+                    </tr>
+                    <tr>
+                        <td><span class="status-code status-403">403</span></td>
+                        <td>Forbidden</td>
+                        <td>Insufficient permissions</td>
+                    </tr>
+                    <tr>
+                        <td><span class="status-code status-404">404</span></td>
+                        <td>Not Found</td>
+                        <td>Resource not found</td>
+                    </tr>
+                    <tr>
+                        <td><span class="status-code status-500">500</span></td>
+                        <td>Internal Server Error</td>
+                        <td>Server error occurred</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Authentication Endpoints -->
+        <div class="section">
+            <h2 class="section-title">2. Authentication Endpoints</h2>
+
+            <!-- Register -->
+            <div class="endpoint">
+                <h3><span class="method method-post">POST</span> /auth/register</h3>
+                <p>Register a new user account</p>
+
+                <h4 style="margin-top: 20px;">Request Body:</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Field</th>
+                            <th>Type</th>
+                            <th>Required</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>email</td>
+                            <td>string</td>
+                            <td class="param-required">Required</td>
+                            <td>Valid email address</td>
+                        </tr>
+                        <tr>
+                            <td>password</td>
+                            <td>string</td>
+                            <td class="param-required">Required</td>
+                            <td>Min 8 characters, 1 uppercase, 1 number</td>
+                        </tr>
+                        <tr>
+                            <td>firstName</td>
+                            <td>string</td>
+                            <td class="param-required">Required</td>
+                            <td>User's first name</td>
+                        </tr>
+                        <tr>
+                            <td>lastName</td>
+                            <td>string</td>
+                            <td class="param-required">Required</td>
+                            <td>User's last name</td>
+                        </tr>
+                        <tr>
+                            <td>phone</td>
+                            <td>string</td>
+                            <td class="param-optional">Optional</td>
+                            <td>Phone number with country code</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h4>Example Request:</h4>
+                <div class="code-block">
+<pre>
+POST /api/v1/auth/register
+Content-Type: application/json
+
+{
+  "email": "john.doe@example.com",
+  "password": "SecurePass123!",
+  "firstName": "John",
+  "lastName": "Doe",
+  "phone": "+1234567890"
+}
+</pre>
+                </div>
+
+                <h4>Example Response:</h4>
+                <div class="code-block">
+<pre>
+{
+  "success": true,
+  "data": {
+    "user": {
+      "id": "550e8400-e29b-41d4-a716-446655440000",
+      "email": "john.doe@example.com",
+      "firstName": "John",
+      "lastName": "Doe",
+      "role": "user",
+      "emailVerified": false
+    },
+    "tokens": {
+      "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+      "refreshToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+      "expiresIn": 900
+    }
+  },
+  "message": "Registration successful. Please verify your email."
+}
+</pre>
+                </div>
+            </div>
+
+            <!-- Login -->
+            <div class="endpoint">
+                <h3><span class="method method-post">POST</span> /auth/login</h3>
+                <p>Login with email and password</p>
+
+                <h4>Request Body:</h4>
+                <div class="code-block">
+<pre>
+{
+  "email": "john.doe@example.com",
+  "password": "SecurePass123!"
+}
+</pre>
+                </div>
+
+                <h4>Example Response:</h4>
+                <div class="code-block">
+<pre>
+{
+  "success": true,
+  "data": {
+    "user": {
+      "id": "550e8400-e29b-41d4-a716-446655440000",
+      "email": "john.doe@example.com",
+      "firstName": "John",
+      "lastName": "Doe",
+      "role": "user"
+    },
+    "tokens": {
+      "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+      "refreshToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+      "expiresIn": 900
+    }
+  },
+  "message": "Login successful"
+}
+</pre>
+                </div>
+            </div>
+
+            <!-- Refresh Token -->
+            <div class="endpoint">
+                <h3><span class="method method-post">POST</span> /auth/refresh-token</h3>
+                <p>Get a new access token using refresh token</p>
+
+                <h4>Request Body:</h4>
+                <div class="code-block">
+<pre>
+{
+  "refreshToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+}
+</pre>
+                </div>
+
+                <h4>Example Response:</h4>
+                <div class="code-block">
+<pre>
+{
+  "success": true,
+  "data": {
+    "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+    "expiresIn": 900
+  }
+}
+</pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hotel Endpoints -->
+        <div class="section">
+            <h2 class="section-title">3. Hotel Endpoints</h2>
+
+            <!-- Search Hotels -->
+            <div class="endpoint">
+                <h3><span class="method method-get">GET</span> /hotels</h3>
+                <p>Search and filter hotels</p>
+
+                <h4>Query Parameters:</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Parameter</th>
+                            <th>Type</th>
+                            <th>Required</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>location</td>
+                            <td>string</td>
+                            <td class="param-optional">Optional</td>
+                            <td>City or address</td>
+                        </tr>
+                        <tr>
+                            <td>checkIn</td>
+                            <td>date</td>
+                            <td class="param-optional">Optional</td>
+                            <td>Check-in date (YYYY-MM-DD)</td>
+                        </tr>
+                        <tr>
+                            <td>checkOut</td>
+                            <td>date</td>
+                            <td class="param-optional">Optional</td>
+                            <td>Check-out date (YYYY-MM-DD)</td>
+                        </tr>
+                        <tr>
+                            <td>guests</td>
+                            <td>integer</td>
+                            <td class="param-optional">Optional</td>
+                            <td>Number of guests</td>
+                        </tr>
+                        <tr>
+                            <td>minPrice</td>
+                            <td>number</td>
+                            <td class="param-optional">Optional</td>
+                            <td>Minimum price per night</td>
+                        </tr>
+                        <tr>
+                            <td>maxPrice</td>
+                            <td>number</td>
+                            <td class="param-optional">Optional</td>
+                            <td>Maximum price per night</td>
+                        </tr>
+                        <tr>
+                            <td>starRating</td>
+                            <td>integer</td>
+                            <td class="param-optional">Optional</td>
+                            <td>Minimum star rating (1-5)</td>
+                        </tr>
+                        <tr>
+                            <td>amenities</td>
+                            <td>array</td>
+                            <td class="param-optional">Optional</td>
+                            <td>Comma-separated amenity IDs</td>
+                        </tr>
+                        <tr>
+                            <td>sortBy</td>
+                            <td>string</td>
+                            <td class="param-optional">Optional</td>
+                            <td>price_asc, price_desc, rating, distance</td>
+                        </tr>
+                        <tr>
+                            <td>page</td>
+                            <td>integer</td>
+                            <td class="param-optional">Optional</td>
+                            <td>Page number (default: 1)</td>
+                        </tr>
+                        <tr>
+                            <td>limit</td>
+                            <td>integer</td>
+                            <td class="param-optional">Optional</td>
+                            <td>Results per page (default: 20, max: 100)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h4>Example Request:</h4>
+                <div class="code-block">
+<pre>
+GET /api/v1/hotels?location=New York&checkIn=2024-12-15&checkOut=2024-12-18&guests=2&minPrice=100&maxPrice=300&sortBy=rating
+</pre>
+                </div>
+
+                <h4>Example Response:</h4>
+                <div class="code-block">
+<pre>
+{
+  "success": true,
+  "data": {
+    "hotels": [
+      {
+        "id": "hotel-uuid-1",
+        "name": "Grand Plaza Hotel",
+        "slug": "grand-plaza-hotel",
+        "description": "Luxury hotel in downtown...",
+        "address": {
+          "street": "123 Main Street",
+          "city": "New York",
+          "state": "NY",
+          "country": "USA",
+          "postalCode": "10001",
+          "coordinates": {
+            "latitude": 40.7580,
+            "longitude": -73.9855
+          }
+        },
+        "starRating": 5,
+        "userRating": 4.8,
+        "reviewCount": 342,
+        "priceRange": "luxury",
+        "lowestPrice": 250.00,
+        "images": [
+          "https://cdn.example.com/hotels/1/main.jpg",
+          "https://cdn.example.com/hotels/1/lobby.jpg"
+        ],
+        "amenities": [
+          { "id": "wifi", "name": "Free WiFi", "icon": "wifi" },
+          { "id": "pool", "name": "Outdoor Pool", "icon": "pool" }
+        ],
+        "featured": true,
+        "available": true
+      }
+    ],
+    "pagination": {
+      "currentPage": 1,
+      "totalPages": 8,
+      "totalResults": 156,
+      "limit": 20,
+      "hasNextPage": true,
+      "hasPrevPage": false
+    },
+    "filters": {
+      "applied": {
+        "location": "New York",
+        "checkIn": "2024-12-15",
+        "checkOut": "2024-12-18",
+        "guests": 2,
+        "minPrice": 100,
+        "maxPrice": 300
+      }
+    }
+  }
+}
+</pre>
+                </div>
+            </div>
+
+            <!-- Get Hotel Details -->
+            <div class="endpoint">
+                <h3><span class="method method-get">GET</span> /hotels/:id</h3>
+                <p>Get detailed information about a specific hotel</p>
+
+                <h4>Path Parameters:</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Parameter</th>
+                            <th>Type</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>id</td>
+                            <td>UUID</td>
+                            <td>Hotel unique identifier</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h4>Example Response:</h4>
+                <div class="code-block">
+<pre>
+{
+  "success": true,
+  "data": {
+    "hotel": {
+      "id": "hotel-uuid-1",
+      "name": "Grand Plaza Hotel",
+      "description": "Experience luxury...",
+      "address": { ... },
+      "starRating": 5,
+      "userRating": 4.8,
+      "reviewCount": 342,
+      "checkInTime": "14:00",
+      "checkOutTime": "11:00",
+      "cancellationPolicy": "Free cancellation up to 48 hours before check-in",
+      "amenities": [...],
+      "rooms": [
+        {
+          "id": "room-uuid-1",
+          "name": "Deluxe King Room",
+          "roomType": "deluxe",
+          "capacity": 2,
+          "bedType": "1 King Bed",
+          "size": 35,
+          "basePrice": 250.00,
+          "currency": "USD",
+          "amenities": [...],
+          "images": [...],
+          "available": true,
+          "totalCount": 10
+        }
+      ],
+      "policies": {
+        "checkIn": "Valid ID and credit card required",
+        "checkOut": "Express checkout available",
+        "cancellation": "Free cancellation 48h before arrival",
+        "pets": "Pets allowed with $50 fee",
+        "children": "Children welcome, cribs available"
+      },
+      "contactInfo": {
+        "phone": "+1-555-0123",
+        "email": "info@grandplaza.com",
+        "website": "https://grandplaza.com"
+      }
+    }
+  }
+}
+</pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- Booking Endpoints -->
+        <div class="section">
+            <h2 class="section-title">4. Booking Endpoints</h2>
+
+            <!-- Create Booking -->
+            <div class="endpoint">
+                <h3><span class="method method-post">POST</span> /bookings</h3>
+                <p>Create a new hotel or restaurant booking</p>
+                <p><strong>🔒 Authentication required</strong></p>
+
+                <h4>Request Body:</h4>
+                <div class="code-block">
+<pre>
+{
+  "bookingType": "hotel",
+  "hotelId": "hotel-uuid-1",
+  "roomId": "room-uuid-1",
+  "checkIn": "2024-12-15T14:00:00Z",
+  "checkOut": "2024-12-18T11:00:00Z",
+  "numGuests": 2,
+  "numRooms": 1,
+  "guestDetails": {
+    "firstName": "John",
+    "lastName": "Doe",
+    "email": "john.doe@example.com",
+    "phone": "+1234567890"
+  },
+  "specialRequests": "Late check-in, high floor preferred"
+}
+</pre>
+                </div>
+
+                <h4>Example Response:</h4>
+                <div class="code-block">
+<pre>
+{
+  "success": true,
+  "data": {
+    "booking": {
+      "id": "booking-uuid-1",
+      "bookingReference": "BK2024121500123",
+      "userId": "user-uuid-1",
+      "bookingType": "hotel",
+      "hotelId": "hotel-uuid-1",
+      "roomId": "room-uuid-1",
+      "status": "pending",
+      "paymentStatus": "pending",
+      "checkIn": "2024-12-15T14:00:00Z",
+      "checkOut": "2024-12-18T11:00:00Z",
+      "numGuests": 2,
+      "numRooms": 1,
+      "totalPrice": 875.00,
+      "currency": "USD",
+      "breakdown": {
+        "roomPrice": 750.00,
+        "serviceFee": 45.00,
+        "taxes": 80.00,
+        "total": 875.00
+      },
+      "guestDetails": {...},
+      "specialRequests": "Late check-in, high floor preferred",
+      "createdAt": "2024-12-13T10:30:00Z"
+    },
+    "paymentUrl": "https://payment.bookingsystem.com/pay/booking-uuid-1"
+  },
+  "message": "Booking created successfully. Please complete payment."
+}
+</pre>
+                </div>
+            </div>
+
+            <!-- Get User Bookings -->
+            <div class="endpoint">
+                <h3><span class="method method-get">GET</span> /bookings</h3>
+                <p>Get all bookings for the authenticated user</p>
+                <p><strong>🔒 Authentication required</strong></p>
+
+                <h4>Query Parameters:</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Parameter</th>
+                            <th>Type</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>status</td>
+                            <td>string</td>
+                            <td>Filter by status: pending, confirmed, cancelled, completed</td>
+                        </tr>
+                        <tr>
+                            <td>type</td>
+                            <td>string</td>
+                            <td>Filter by type: hotel, restaurant</td>
+                        </tr>
+                        <tr>
+                            <td>page</td>
+                            <td>integer</td>
+                            <td>Page number</td>
+                        </tr>
+                        <tr>
+                            <td>limit</td>
+                            <td>integer</td>
+                            <td>Results per page</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h4>Example Response:</h4>
+                <div class="code-block">
+<pre>
+{
+  "success": true,
+  "data": {
+    "bookings": [
+      {
+        "id": "booking-uuid-1",
+        "bookingReference": "BK2024121500123",
+        "bookingType": "hotel",
+        "status": "confirmed",
+        "paymentStatus": "paid",
+        "checkIn": "2024-12-15T14:00:00Z",
+        "checkOut": "2024-12-18T11:00:00Z",
+        "totalPrice": 875.00,
+        "currency": "USD",
+        "hotel": {
+          "id": "hotel-uuid-1",
+          "name": "Grand Plaza Hotel",
+          "image": "https://cdn.example.com/hotels/1/main.jpg"
+        },
+        "room": {
+          "id": "room-uuid-1",
+          "name": "Deluxe King Room"
+        },
+        "createdAt": "2024-12-13T10:30:00Z"
+      }
+    ],
+    "pagination": {
+      "currentPage": 1,
+      "totalPages": 3,
+      "totalResults": 12,
+      "limit": 5
+    }
+  }
+}
+</pre>
+                </div>
+            </div>
+
+            <!-- Cancel Booking -->
+            <div class="endpoint">
+                <h3><span class="method method-delete">DELETE</span> /bookings/:id</h3>
+                <p>Cancel a booking</p>
+                <p><strong>🔒 Authentication required</strong></p>
+
+                <h4>Request Body:</h4>
+                <div class="code-block">
+<pre>
+{
+  "reason": "Change of plans"
+}
+</pre>
+                </div>
+
+                <h4>Example Response:</h4>
+                <div class="code-block">
+<pre>
+{
+  "success": true,
+  "data": {
+    "booking": {
+      "id": "booking-uuid-1",
+      "status": "cancelled",
+      "refundAmount": 875.00,
+      "refundStatus": "processing",
+      "cancelledAt": "2024-12-13T15:00:00Z"
+    }
+  },
+  "message": "Booking cancelled successfully. Refund will be processed within 5-7 business days."
+}
+</pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- Payment Endpoints -->
+        <div class="section">
+            <h2 class="section-title">5. Payment Endpoints</h2>
+
+            <!-- Process Payment -->
+            <div class="endpoint">
+                <h3><span class="method method-post">POST</span> /payments/process</h3>
+                <p>Process payment for a booking</p>
+                <p><strong>🔒 Authentication required</strong></p>
+
+                <h4>Request Body:</h4>
+                <div class="code-block">
+<pre>
+{
+  "bookingId": "booking-uuid-1",
+  "paymentMethod": "credit_card",
+  "paymentGateway": "stripe",
+  "paymentToken": "tok_xxxxxxxxx",
+  "saveCard": true
+}
+</pre>
+                </div>
+
+                <h4>Example Response:</h4>
+                <div class="code-block">
+<pre>
+{
+  "success": true,
+  "data": {
+    "payment": {
+      "id": "payment-uuid-1",
+      "bookingId": "booking-uuid-1",
+      "amount": 875.00,
+      "currency": "USD",
+      "status": "completed",
+      "transactionId": "ch_xxxxxxxxx",
+      "invoiceUrl": "https://invoices.bookingsystem.com/payment-uuid-1.pdf",
+      "createdAt": "2024-12-13T10:45:00Z"
+    },
+    "booking": {
+      "id": "booking-uuid-1",
+      "status": "confirmed",
+      "paymentStatus": "paid"
+    }
+  },
+  "message": "Payment processed successfully"
+}
+</pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- Review Endpoints -->
+        <div class="section">
+            <h2 class="section-title">6. Review Endpoints</h2>
+
+            <!-- Create Review -->
+            <div class="endpoint">
+                <h3><span class="method method-post">POST</span> /reviews</h3>
+                <p>Create a review for a hotel or restaurant</p>
+                <p><strong>🔒 Authentication required</strong></p>
+
+                <h4>Request Body:</h4>
+                <div class="code-block">
+<pre>
+{
+  "entityType": "hotel",
+  "entityId": "hotel-uuid-1",
+  "bookingId": "booking-uuid-1",
+  "rating": 5,
+  "title": "Excellent stay!",
+  "comment": "The hotel exceeded our expectations. Great location, clean rooms, and friendly staff.",
+  "pros": ["Great location", "Clean rooms", "Friendly staff"],
+  "cons": ["Breakfast could be better"],
+  "metadata": {
+    "stayType": "business",
+    "roomType": "deluxe",
+    "visitDate": "2024-12-15"
+  }
+}
+</pre>
+                </div>
+
+                <h4>Example Response:</h4>
+                <div class="code-block">
+<pre>
+{
+  "success": true,
+  "data": {
+    "review": {
+      "id": "review-uuid-1",
+      "userId": "user-uuid-1",
+      "entityType": "hotel",
+      "entityId": "hotel-uuid-1",
+      "rating": 5,
+      "title": "Excellent stay!",
+      "comment": "The hotel exceeded our expectations...",
+      "verified": true,
+      "helpful": 0,
+      "moderationStatus": "approved",
+      "createdAt": "2024-12-20T09:00:00Z"
+    }
+  },
+  "message": "Review submitted successfully"
+}
+</pre>
+                </div>
+            </div>
+
+            <!-- Get Reviews -->
+            <div class="endpoint">
+                <h3><span class="method method-get">GET</span> /reviews/hotel/:hotelId</h3>
+                <p>Get all reviews for a hotel</p>
+
+                <h4>Query Parameters:</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Parameter</th>
+                            <th>Type</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>rating</td>
+                            <td>integer</td>
+                            <td>Filter by rating (1-5)</td>
+                        </tr>
+                        <tr>
+                            <td>sortBy</td>
+                            <td>string</td>
+                            <td>recent, helpful, rating_high, rating_low</td>
+                        </tr>
+                        <tr>
+                            <td>page</td>
+                            <td>integer</td>
+                            <td>Page number</td>
+                        </tr>
+                        <tr>
+                            <td>limit</td>
+                            <td>integer</td>
+                            <td>Results per page</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h4>Example Response:</h4>
+                <div class="code-block">
+<pre>
+{
+  "success": true,
+  "data": {
+    "reviews": [
+      {
+        "id": "review-uuid-1",
+        "user": {
+          "id": "user-uuid-1",
+          "firstName": "John",
+          "avatar": "https://cdn.example.com/avatars/user1.jpg"
+        },
+        "rating": 5,
+        "title": "Excellent stay!",
+        "comment": "The hotel exceeded our expectations...",
+        "pros": ["Great location", "Clean rooms"],
+        "cons": ["Breakfast could be better"],
+        "verified": true,
+        "helpful": 15,
+        "createdAt": "2024-12-20T09:00:00Z"
+      }
+    ],
+    "summary": {
+      "averageRating": 4.8,
+      "totalReviews": 342,
+      "ratingDistribution": {
+        "5": 250,
+        "4": 70,
+        "3": 15,
+        "2": 5,
+        "1": 2
+      }
+    },
+    "pagination": {
+      "currentPage": 1,
+      "totalPages": 35,
+      "totalResults": 342,
+      "limit": 10
+    }
+  }
+}
+</pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- Error Codes -->
+        <div class="section">
+            <h2 class="section-title">7. Error Codes</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Error Code</th>
+                        <th>HTTP Status</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>VALIDATION_ERROR</td>
+                        <td>400</td>
+                        <td>Input validation failed</td>
+                    </tr>
+                    <tr>
+                        <td>AUTHENTICATION_REQUIRED</td>
+                        <td>401</td>
+                        <td>User must be authenticated</td>
+                    </tr>
+                    <tr>
+                        <td>INVALID_CREDENTIALS</td>
+                        <td>401</td>
+                        <td>Email or password is incorrect</td>
+                    </tr>
+                    <tr>
+                        <td>TOKEN_EXPIRED</td>
+                        <td>401</td>
+                        <td>JWT token has expired</td>
+                    </tr>
+                    <tr>
+                        <td>INSUFFICIENT_PERMISSIONS</td>
+                        <td>403</td>
+                        <td>User lacks required permissions</td>
+                    </tr>
+                    <tr>
+                        <td>RESOURCE_NOT_FOUND</td>
+                        <td>404</td>
+                        <td>Requested resource not found</td>
+                    </tr>
+                    <tr>
+                        <td>DUPLICATE_ENTRY</td>
+                        <td>409</td>
+                        <td>Resource already exists</td>
+                    </tr>
+                    <tr>
+                        <td>BOOKING_UNAVAILABLE</td>
+                        <td>409</td>
+                        <td>Room/table not available for selected dates</td>
+                    </tr>
+                    <tr>
+                        <td>PAYMENT_FAILED</td>
+                        <td>402</td>
+                        <td>Payment processing failed</td>
+                    </tr>
+                    <tr>
+                        <td>RATE_LIMIT_EXCEEDED</td>
+                        <td>429</td>
+                        <td>Too many requests</td>
+                    </tr>
+                    <tr>
+                        <td>INTERNAL_SERVER_ERROR</td>
+                        <td>500</td>
+                        <td>An unexpected error occurred</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Webhooks -->
+        <div class="section">
+            <h2 class="section-title">8. Webhooks</h2>
+
+            <div class="info-box">
+                <p>Webhooks allow you to receive real-time notifications about events in the booking system.</p>
+                <br>
+                <strong>Webhook Events:</strong>
+                <ul>
+                    <li><code>booking.created</code> - New booking created</li>
+                    <li><code>booking.confirmed</code> - Booking confirmed</li>
+                    <li><code>booking.cancelled</code> - Booking cancelled</li>
+                    <li><code>payment.completed</code> - Payment successful</li>
+                    <li><code>payment.failed</code> - Payment failed</li>
+                    <li><code>payment.refunded</code> - Refund processed</li>
+                    <li><code>review.created</code> - New review posted</li>
+                </ul>
+            </div>
+
+            <h3 class="subsection-title">Webhook Payload Example</h3>
+            <div class="code-block">
+<pre>
+POST https://your-domain.com/webhooks/booking-system
+
+{
+  "id": "webhook-event-uuid",
+  "type": "booking.confirmed",
+  "timestamp": "2024-12-13T10:30:00Z",
+  "data": {
+    "bookingId": "booking-uuid-1",
+    "bookingReference": "BK2024121500123",
+    "userId": "user-uuid-1",
+    "status": "confirmed",
+    "totalPrice": 875.00
+  },
+  "signature": "sha256=xxxxxxxxxxxxx"
+}
+</pre>
+            </div>
+
+            <div class="warning-box">
+                <strong>Security:</strong> Always verify webhook signatures to ensure authenticity. Use the signature in the request header to validate the webhook came from our system.
+            </div>
+        </div>
+
+        <!-- Rate Limiting -->
+        <div class="section">
+            <h2 class="section-title">9. Rate Limiting</h2>
+
+            <div class="info-box">
+                <strong>Rate Limits:</strong>
+                <ul>
+                    <li><strong>Authenticated requests:</strong> 100 requests per minute</li>
+                    <li><strong>Unauthenticated requests:</strong> 60 requests per minute</li>
+                    <li><strong>Search endpoints:</strong> 30 requests per minute</li>
+                </ul>
+                <br>
+                <strong>Rate Limit Headers:</strong>
+                <ul>
+                    <li><code>X-RateLimit-Limit:</code> Maximum requests allowed</li>
+                    <li><code>X-RateLimit-Remaining:</code> Requests remaining</li>
+                    <li><code>X-RateLimit-Reset:</code> Timestamp when limit resets</li>
+                </ul>
+            </div>
+
+            <h3 class="subsection-title">Rate Limit Exceeded Response</h3>
+            <div class="code-block">
+<pre>
+HTTP/1.1 429 Too Many Requests
+X-RateLimit-Limit: 100
+X-RateLimit-Remaining: 0
+X-RateLimit-Reset: 1702468200
+
+{
+  "success": false,
+  "error": {
+    "code": "RATE_LIMIT_EXCEEDED",
+    "message": "Too many requests. Please try again later.",
+    "retryAfter": 60
+  }
+}
+</pre>
+            </div>
+        </div>
+
+        <!-- SDKs & Code Examples -->
+        <div class="section">
+            <h2 class="section-title">10. Code Examples</h2>
+
+            <h3 class="subsection-title">JavaScript / Node.js</h3>
+            <div class="code-block">
+<pre>
+// Using axios
+const axios = require('axios');
+
+const API_BASE_URL = 'https://api.bookingsystem.com/api/v1';
+const accessToken = 'your_access_token';
+
+// Search hotels
+async function searchHotels() {
+  try {
+    const response = await axios.get(`${API_BASE_URL}/hotels`, {
+      params: {
+        location: 'New York',
+        checkIn: '2024-12-15',
+        checkOut: '2024-12-18',
+        guests: 2
+      },
+      headers: {
+        'Authorization': `Bearer ${accessToken}`
+      }
+    });
+
+    console.log('Hotels found:', response.data.data.hotels);
+  } catch (error) {
+    console.error('Error:', error.response.data);
+  }
+}
+
+// Create booking
+async function createBooking() {
+  try {
+    const response = await axios.post(`${API_BASE_URL}/bookings`, {
+      bookingType: 'hotel',
+      hotelId: 'hotel-uuid-1',
+      roomId: 'room-uuid-1',
+      checkIn: '2024-12-15T14:00:00Z',
+      checkOut: '2024-12-18T11:00:00Z',
+      numGuests: 2,
+      guestDetails: {
+        firstName: 'John',
+        lastName: 'Doe',
+        email: 'john@example.com',
+        phone: '+1234567890'
+      }
+    }, {
+      headers: {
+        'Authorization': `Bearer ${accessToken}`,
+        'Content-Type': 'application/json'
+      }
+    });
+
+    console.log('Booking created:', response.data.data.booking);
+  } catch (error) {
+    console.error('Error:', error.response.data);
+  }
+}
+</pre>
+            </div>
+
+            <h3 class="subsection-title">Python</h3>
+            <div class="code-block">
+<pre>
+import requests
+
+API_BASE_URL = 'https://api.bookingsystem.com/api/v1'
+access_token = 'your_access_token'
+
+headers = {
+    'Authorization': f'Bearer {access_token}',
+    'Content-Type': 'application/json'
+}
+
+# Search hotels
+def search_hotels():
+    params = {
+        'location': 'New York',
+        'checkIn': '2024-12-15',
+        'checkOut': '2024-12-18',
+        'guests': 2
+    }
+
+    response = requests.get(
+        f'{API_BASE_URL}/hotels',
+        params=params,
+        headers=headers
+    )
+
+    if response.status_code == 200:
+        hotels = response.json()['data']['hotels']
+        print(f'Found {len(hotels)} hotels')
+    else:
+        print(f'Error: {response.json()}')
+
+# Create booking
+def create_booking():
+    data = {
+        'bookingType': 'hotel',
+        'hotelId': 'hotel-uuid-1',
+        'roomId': 'room-uuid-1',
+        'checkIn': '2024-12-15T14:00:00Z',
+        'checkOut': '2024-12-18T11:00:00Z',
+        'numGuests': 2,
+        'guestDetails': {
+            'firstName': 'John',
+            'lastName': 'Doe',
+            'email': 'john@example.com',
+            'phone': '+1234567890'
+        }
+    }
+
+    response = requests.post(
+        f'{API_BASE_URL}/bookings',
+        json=data,
+        headers=headers
+    )
+
+    if response.status_code == 201:
+        booking = response.json()['data']['booking']
+        print(f'Booking created: {booking["bookingReference"]}')
+    else:
+        print(f'Error: {response.json()}')
+</pre>
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>

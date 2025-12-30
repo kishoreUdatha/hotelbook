@@ -1,0 +1,41 @@
+{
+  "name": "booking-system",
+  "version": "1.0.0",
+  "description": "Hotel and Restaurant Booking System - Full Stack Application",
+  "private": true,
+  "scripts": {
+    "install:all": "npm run install:user && npm run install:hotel && npm run install:restaurant && npm run install:booking && npm run install:frontend",
+    "install:user": "cd backend/services/user-service && npm install",
+    "install:hotel": "cd backend/services/hotel-service && npm install",
+    "install:restaurant": "cd backend/services/restaurant-service && npm install",
+    "install:booking": "cd backend/services/booking-service && npm install",
+    "install:frontend": "cd frontend && npm install",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:logs": "docker-compose logs -f",
+    "docker:clean": "docker-compose down -v",
+    "dev:user": "cd backend/services/user-service && npm run dev",
+    "dev:hotel": "cd backend/services/hotel-service && npm run dev",
+    "dev:restaurant": "cd backend/services/restaurant-service && npm run dev",
+    "dev:booking": "cd backend/services/booking-service && npm run dev",
+    "dev:frontend": "cd frontend && npm run dev",
+    "setup": "npm run install:all && npm run setup:env",
+    "setup:env": "node scripts/setup-env.js",
+    "start:docker": "docker-compose up -d && echo 'Waiting for services to be ready...' && timeout /t 30",
+    "health": "node scripts/health-check.js"
+  },
+  "keywords": [
+    "booking",
+    "hotel",
+    "restaurant",
+    "microservices",
+    "nextjs",
+    "stripe"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "cross-env": "^7.0.3"
+  }
+}

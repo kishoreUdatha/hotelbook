@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UI/UX Wireframes & Design System</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        .header {
+            text-align: center;
+            padding: 30px 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 8px;
+            margin-bottom: 40px;
+        }
+        .header h1 { font-size: 2.5em; margin-bottom: 10px; }
+        .section { margin-bottom: 40px; }
+        .section-title {
+            font-size: 2em;
+            color: #667eea;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+        .subsection-title {
+            font-size: 1.5em;
+            color: #764ba2;
+            margin: 25px 0 15px 0;
+        }
+
+        /* Wireframe Styles */
+        .wireframe {
+            border: 2px solid #333;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 30px 0;
+            background: #fff;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .wireframe-title {
+            text-align: center;
+            font-weight: bold;
+            padding: 10px;
+            background: #f8f9fa;
+            border-bottom: 2px solid #333;
+            margin: -20px -20px 20px -20px;
+        }
+        .wf-header {
+            background: #e9ecef;
+            padding: 15px;
+            margin: -20px -20px 20px -20px;
+            border-bottom: 2px solid #333;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .wf-logo { font-weight: bold; font-size: 1.2em; }
+        .wf-nav {
+            display: flex;
+            gap: 20px;
+        }
+        .wf-nav-item {
+            padding: 5px 10px;
+            border: 1px solid #333;
+            border-radius: 3px;
+        }
+        .wf-hero {
+            background: #f8f9fa;
+            padding: 40px;
+            text-align: center;
+            border: 2px dashed #333;
+            margin: 20px 0;
+        }
+        .wf-search-box {
+            background: white;
+            border: 2px solid #333;
+            padding: 20px;
+            margin: 20px auto;
+            max-width: 800px;
+        }
+        .wf-input {
+            border: 1px solid #333;
+            padding: 10px;
+            margin: 5px 0;
+            display: block;
+            width: 100%;
+        }
+        .wf-button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 10px 0;
+        }
+        .wf-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .wf-card {
+            border: 2px solid #333;
+            padding: 15px;
+            border-radius: 5px;
+        }
+        .wf-image-placeholder {
+            background: #e9ecef;
+            border: 2px dashed #333;
+            height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+        .wf-sidebar {
+            border: 2px solid #333;
+            padding: 15px;
+            background: #f8f9fa;
+        }
+        .wf-content {
+            border: 2px dashed #333;
+            padding: 20px;
+            min-height: 200px;
+        }
+        .wf-footer {
+            background: #343a40;
+            color: white;
+            padding: 30px;
+            margin: 20px -20px -20px -20px;
+            text-align: center;
+        }
+
+        /* Design System Styles */
+        .color-palette {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .color-box {
+            height: 120px;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .typography-sample {
+            margin: 15px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+        }
+        .component-showcase {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .button-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+        .btn {
+            padding: 12px 24px;
+            border-radius: 5px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #667eea;
+            color: #667eea;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        .info-box {
+            background: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        ul { margin-left: 20px; margin-top: 10px; }
+        li { margin: 8px 0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>UI/UX Wireframes & Design System</h1>
+            <p>Hotel & Restaurant Booking System - Phase 1</p>
+        </div>
+
+        <!-- Design Principles -->
+        <div class="section">
+            <h2 class="section-title">1. Design Principles</h2>
+
+            <div class="info-box">
+                <h3>Core UX Principles</h3>
+                <ul>
+                    <li><strong>Simplicity:</strong> Clean, intuitive interface with minimal cognitive load</li>
+                    <li><strong>Consistency:</strong> Uniform design patterns across all pages and features</li>
+                    <li><strong>Accessibility:</strong> WCAG 2.1 Level AA compliance for all users</li>
+                    <li><strong>Mobile-First:</strong> Responsive design optimized for mobile devices</li>
+                    <li><strong>Speed:</strong> Fast loading times with optimized assets</li>
+                    <li><strong>Trust:</strong> Clear pricing, secure payment indicators, verified reviews</li>
+                    <li><strong>Delight:</strong> Smooth animations and microinteractions</li>
+                </ul>
+            </div>
+
+            <h3 class="subsection-title">Target Devices & Breakpoints</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Device</th>
+                        <th>Breakpoint</th>
+                        <th>Viewport Width</th>
+                        <th>Priority</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Mobile (Portrait)</td>
+                        <td>xs</td>
+                        <td>320px - 575px</td>
+                        <td>High</td>
+                    </tr>
+                    <tr>
+                        <td>Mobile (Landscape)</td>
+                        <td>sm</td>
+                        <td>576px - 767px</td>
+                        <td>High</td>
+                    </tr>
+                    <tr>
+                        <td>Tablet</td>
+                        <td>md</td>
+                        <td>768px - 991px</td>
+                        <td>Medium</td>
+                    </tr>
+                    <tr>
+                        <td>Desktop</td>
+                        <td>lg</td>
+                        <td>992px - 1199px</td>
+                        <td>High</td>
+                    </tr>
+                    <tr>
+                        <td>Large Desktop</td>
+                        <td>xl</td>
+                        <td>1200px+</td>
+                        <td>Medium</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Design System - Colors -->
+        <div class="section">
+            <h2 class="section-title">2. Design System - Color Palette</h2>
+
+            <h3 class="subsection-title">Primary Colors</h3>
+            <div class="color-palette">
+                <div class="color-box" style="background: #667eea;">
+                    <span>Primary</span>
+                    <span>#667eea</span>
+                </div>
+                <div class="color-box" style="background: #764ba2;">
+                    <span>Secondary</span>
+                    <span>#764ba2</span>
+                </div>
+                <div class="color-box" style="background: #5568d3;">
+                    <span>Primary Dark</span>
+                    <span>#5568d3</span>
+                </div>
+                <div class="color-box" style="background: #7c94ff;">
+                    <span>Primary Light</span>
+                    <span>#7c94ff</span>
+                </div>
+            </div>
+
+            <h3 class="subsection-title">Semantic Colors</h3>
+            <div class="color-palette">
+                <div class="color-box" style="background: #28a745;">
+                    <span>Success</span>
+                    <span>#28a745</span>
+                </div>
+                <div class="color-box" style="background: #dc3545;">
+                    <span>Error</span>
+                    <span>#dc3545</span>
+                </div>
+                <div class="color-box" style="background: #ffc107; color: #333;">
+                    <span>Warning</span>
+                    <span>#ffc107</span>
+                </div>
+                <div class="color-box" style="background: #17a2b8;">
+                    <span>Info</span>
+                    <span>#17a2b8</span>
+                </div>
+            </div>
+
+            <h3 class="subsection-title">Neutral Colors</h3>
+            <div class="color-palette">
+                <div class="color-box" style="background: #212529;">
+                    <span>Gray 900</span>
+                    <span>#212529</span>
+                </div>
+                <div class="color-box" style="background: #495057;">
+                    <span>Gray 700</span>
+                    <span>#495057</span>
+                </div>
+                <div class="color-box" style="background: #6c757d;">
+                    <span>Gray 600</span>
+                    <span>#6c757d</span>
+                </div>
+                <div class="color-box" style="background: #adb5bd; color: #333;">
+                    <span>Gray 400</span>
+                    <span>#adb5bd</span>
+                </div>
+                <div class="color-box" style="background: #dee2e6; color: #333;">
+                    <span>Gray 300</span>
+                    <span>#dee2e6</span>
+                </div>
+                <div class="color-box" style="background: #f8f9fa; color: #333; border: 1px solid #ddd;">
+                    <span>Gray 100</span>
+                    <span>#f8f9fa</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Typography -->
+        <div class="section">
+            <h2 class="section-title">3. Typography</h2>
+
+            <h3 class="subsection-title">Font Families</h3>
+            <div class="info-box">
+                <strong>Primary Font:</strong> 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif<br>
+                <strong>Monospace Font:</strong> 'Fira Code', 'Courier New', monospace<br>
+                <strong>Font Loading:</strong> Google Fonts API with font-display: swap
+            </div>
+
+            <h3 class="subsection-title">Type Scale</h3>
+            <div class="typography-sample">
+                <h1 style="font-size: 3em; margin: 10px 0;">Heading 1 (48px) - Page Titles</h1>
+            </div>
+            <div class="typography-sample">
+                <h2 style="font-size: 2.5em; margin: 10px 0;">Heading 2 (40px) - Section Headers</h2>
+            </div>
+            <div class="typography-sample">
+                <h3 style="font-size: 2em; margin: 10px 0;">Heading 3 (32px) - Subsections</h3>
+            </div>
+            <div class="typography-sample">
+                <h4 style="font-size: 1.5em; margin: 10px 0;">Heading 4 (24px) - Card Titles</h4>
+            </div>
+            <div class="typography-sample">
+                <h5 style="font-size: 1.25em; margin: 10px 0;">Heading 5 (20px) - Minor Headings</h5>
+            </div>
+            <div class="typography-sample">
+                <p style="font-size: 1em; margin: 10px 0;">Body Text (16px) - Regular paragraph text with comfortable line height of 1.6 for optimal readability across devices.</p>
+            </div>
+            <div class="typography-sample">
+                <small style="font-size: 0.875em;">Small Text (14px) - Captions, labels, and metadata</small>
+            </div>
+        </div>
+
+        <!-- Components -->
+        <div class="section">
+            <h2 class="section-title">4. UI Components</h2>
+
+            <h3 class="subsection-title">Buttons</h3>
+            <div class="component-showcase">
+                <div class="button-group">
+                    <button class="btn btn-primary">Primary Button</button>
+                    <button class="btn btn-secondary">Secondary Button</button>
+                    <button class="btn btn-success">Success Button</button>
+                    <button class="btn btn-outline">Outline Button</button>
+                </div>
+
+                <h4 style="margin-top: 20px;">Button Specifications:</h4>
+                <ul>
+                    <li>Height: 44px (mobile), 40px (desktop) - Touch-friendly</li>
+                    <li>Padding: 12px 24px</li>
+                    <li>Border Radius: 5px</li>
+                    <li>Font Weight: 600</li>
+                    <li>Hover: Darken by 10%, add subtle shadow</li>
+                    <li>Active: Darken by 15%, reduce shadow</li>
+                    <li>Disabled: 50% opacity, no hover effects</li>
+                </ul>
+            </div>
+
+            <h3 class="subsection-title">Form Inputs</h3>
+            <div class="component-showcase">
+                <div style="max-width: 500px;">
+                    <label style="display: block; margin: 15px 0 5px 0; font-weight: 600;">Email Address</label>
+                    <input type="email" placeholder="Enter your email" style="width: 100%; padding: 12px; border: 1px solid #dee2e6; border-radius: 5px; font-size: 16px;">
+
+                    <label style="display: block; margin: 15px 0 5px 0; font-weight: 600;">Select Option</label>
+                    <select style="width: 100%; padding: 12px; border: 1px solid #dee2e6; border-radius: 5px; font-size: 16px;">
+                        <option>Option 1</option>
+                        <option>Option 2</option>
+                    </select>
+
+                    <label style="display: block; margin: 15px 0 5px 0; font-weight: 600;">Message</label>
+                    <textarea placeholder="Enter message" style="width: 100%; padding: 12px; border: 1px solid #dee2e6; border-radius: 5px; font-size: 16px; min-height: 100px;"></textarea>
+                </div>
+            </div>
+
+            <h3 class="subsection-title">Cards</h3>
+            <div class="component-showcase">
+                <div class="wf-grid">
+                    <div class="wf-card">
+                        <div class="wf-image-placeholder">[Hotel Image]</div>
+                        <h4>Hotel Name</h4>
+                        <p>⭐⭐⭐⭐ (4.5)</p>
+                        <p>From $120/night</p>
+                        <button class="btn btn-primary" style="width: 100%; margin-top: 10px;">View Details</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Wireframes - Home Page -->
+        <div class="section">
+            <h2 class="section-title">5. Wireframes - Key Pages</h2>
+
+            <h3 class="subsection-title">Homepage</h3>
+            <div class="wireframe">
+                <div class="wireframe-title">Homepage - Desktop View</div>
+
+                <div class="wf-header">
+                    <div class="wf-logo">[LOGO] BookingSystem</div>
+                    <div class="wf-nav">
+                        <div class="wf-nav-item">Hotels</div>
+                        <div class="wf-nav-item">Restaurants</div>
+                        <div class="wf-nav-item">My Bookings</div>
+                        <div class="wf-nav-item">Login / Sign Up</div>
+                    </div>
+                </div>
+
+                <div class="wf-hero">
+                    <h1 style="margin-bottom: 20px;">Find Your Perfect Stay & Dining Experience</h1>
+                    <p>Book hotels and restaurants in one place</p>
+                </div>
+
+                <div class="wf-search-box">
+                    <h3 style="margin-bottom: 15px;">Search Hotels or Restaurants</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 10px;">
+                        <input class="wf-input" placeholder="Location">
+                        <input class="wf-input" type="date" placeholder="Check-in">
+                        <input class="wf-input" type="date" placeholder="Check-out">
+                        <button class="wf-button">Search</button>
+                    </div>
+                    <div style="margin-top: 15px;">
+                        <label style="margin-right: 20px;">
+                            <input type="radio" name="type" checked> Hotels
+                        </label>
+                        <label>
+                            <input type="radio" name="type"> Restaurants
+                        </label>
+                    </div>
+                </div>
+
+                <div style="margin: 40px 0;">
+                    <h2 style="margin-bottom: 20px;">Featured Hotels</h2>
+                    <div class="wf-grid">
+                        <div class="wf-card">
+                            <div class="wf-image-placeholder">[Hotel Image]</div>
+                            <h4>Luxury Hotel Name</h4>
+                            <p>⭐⭐⭐⭐⭐ (4.8) · 342 reviews</p>
+                            <p>Downtown Location</p>
+                            <p style="font-weight: bold; color: #667eea;">$250/night</p>
+                        </div>
+                        <div class="wf-card">
+                            <div class="wf-image-placeholder">[Hotel Image]</div>
+                            <h4>Business Hotel</h4>
+                            <p>⭐⭐⭐⭐ (4.5) · 189 reviews</p>
+                            <p>Near Airport</p>
+                            <p style="font-weight: bold; color: #667eea;">$180/night</p>
+                        </div>
+                        <div class="wf-card">
+                            <div class="wf-image-placeholder">[Hotel Image]</div>
+                            <h4>Budget Hotel</h4>
+                            <p>⭐⭐⭐ (4.2) · 95 reviews</p>
+                            <p>City Center</p>
+                            <p style="font-weight: bold; color: #667eea;">$90/night</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin: 40px 0;">
+                    <h2 style="margin-bottom: 20px;">Popular Restaurants</h2>
+                    <div class="wf-grid">
+                        <div class="wf-card">
+                            <div class="wf-image-placeholder">[Restaurant Image]</div>
+                            <h4>Fine Dining Restaurant</h4>
+                            <p>⭐⭐⭐⭐⭐ (4.9) · Italian Cuisine</p>
+                            <p>$$$$ · Reservations Required</p>
+                        </div>
+                        <div class="wf-card">
+                            <div class="wf-image-placeholder">[Restaurant Image]</div>
+                            <h4>Casual Bistro</h4>
+                            <p>⭐⭐⭐⭐ (4.6) · American</p>
+                            <p>$$ · Walk-ins Welcome</p>
+                        </div>
+                        <div class="wf-card">
+                            <div class="wf-image-placeholder">[Restaurant Image]</div>
+                            <h4>Sushi Bar</h4>
+                            <p>⭐⭐⭐⭐ (4.7) · Japanese</p>
+                            <p>$$$ · Book in Advance</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="wf-footer">
+                    <p>© 2025 Booking System | Terms | Privacy | Contact</p>
+                </div>
+            </div>
+
+            <h3 class="subsection-title">Hotel Search Results</h3>
+            <div class="wireframe">
+                <div class="wireframe-title">Search Results - Desktop View</div>
+
+                <div class="wf-header">
+                    <div class="wf-logo">[LOGO] BookingSystem</div>
+                    <div class="wf-nav">
+                        <div class="wf-nav-item">Hotels</div>
+                        <div class="wf-nav-item">Restaurants</div>
+                        <div class="wf-nav-item">My Bookings</div>
+                        <div class="wf-nav-item">Profile</div>
+                    </div>
+                </div>
+
+                <div style="padding: 20px; background: #f8f9fa;">
+                    <div class="wf-search-box" style="margin: 0;">
+                        <div style="display: flex; gap: 10px; align-items: center;">
+                            <input class="wf-input" style="flex: 1;" value="New York" placeholder="Location">
+                            <input class="wf-input" type="date">
+                            <input class="wf-input" type="date">
+                            <input class="wf-input" type="number" placeholder="Guests">
+                            <button class="wf-button">Update Search</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 280px 1fr; gap: 20px; margin-top: 20px;">
+                    <div class="wf-sidebar">
+                        <h3>Filters</h3>
+                        <hr style="margin: 15px 0;">
+
+                        <h4 style="margin-top: 15px;">Price Range</h4>
+                        <input type="range" style="width: 100%;">
+                        <p>$50 - $500</p>
+
+                        <h4 style="margin-top: 15px;">Star Rating</h4>
+                        <label style="display: block;"><input type="checkbox"> ⭐⭐⭐⭐⭐ (5 Star)</label>
+                        <label style="display: block;"><input type="checkbox"> ⭐⭐⭐⭐ (4 Star)</label>
+                        <label style="display: block;"><input type="checkbox"> ⭐⭐⭐ (3 Star)</label>
+
+                        <h4 style="margin-top: 15px;">Amenities</h4>
+                        <label style="display: block;"><input type="checkbox"> Free WiFi</label>
+                        <label style="display: block;"><input type="checkbox"> Pool</label>
+                        <label style="display: block;"><input type="checkbox"> Parking</label>
+                        <label style="display: block;"><input type="checkbox"> Restaurant</label>
+                        <label style="display: block;"><input type="checkbox"> Gym</label>
+
+                        <button class="wf-button" style="width: 100%; margin-top: 20px;">Apply Filters</button>
+                    </div>
+
+                    <div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                            <h2>156 Hotels Found</h2>
+                            <select style="padding: 10px; border: 1px solid #333;">
+                                <option>Sort by: Recommended</option>
+                                <option>Price: Low to High</option>
+                                <option>Price: High to Low</option>
+                                <option>Rating: High to Low</option>
+                            </select>
+                        </div>
+
+                        <!-- Result Card 1 -->
+                        <div style="border: 2px solid #333; padding: 20px; margin-bottom: 20px; display: grid; grid-template-columns: 250px 1fr; gap: 20px;">
+                            <div class="wf-image-placeholder" style="height: 200px;">[Hotel Image Gallery]</div>
+                            <div>
+                                <div style="display: flex; justify-content: space-between;">
+                                    <div>
+                                        <h3>Grand Plaza Hotel</h3>
+                                        <p>⭐⭐⭐⭐⭐ 4.8 (342 reviews)</p>
+                                        <p>📍 Downtown, 0.5 mi from center</p>
+                                        <p style="margin-top: 10px;">✓ Free WiFi · ✓ Pool · ✓ Parking · ✓ Restaurant</p>
+                                        <p style="margin-top: 10px; color: #28a745;">✓ Free cancellation until 48h before check-in</p>
+                                    </div>
+                                    <div style="text-align: right;">
+                                        <p style="font-size: 0.9em;">1 night, 2 guests</p>
+                                        <h2 style="color: #667eea; margin: 10px 0;">$250</h2>
+                                        <p style="font-size: 0.9em; color: #6c757d;">+$45 taxes</p>
+                                        <button class="wf-button" style="margin-top: 15px;">View Details</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Result Card 2 -->
+                        <div style="border: 2px solid #333; padding: 20px; margin-bottom: 20px; display: grid; grid-template-columns: 250px 1fr; gap: 20px;">
+                            <div class="wf-image-placeholder" style="height: 200px;">[Hotel Image Gallery]</div>
+                            <div>
+                                <div style="display: flex; justify-content: space-between;">
+                                    <div>
+                                        <h3>Business Suites Hotel</h3>
+                                        <p>⭐⭐⭐⭐ 4.5 (189 reviews)</p>
+                                        <p>📍 Business District, 1.2 mi from center</p>
+                                        <p style="margin-top: 10px;">✓ Free WiFi · ✓ Gym · ✓ Business Center</p>
+                                        <p style="margin-top: 10px; color: #28a745;">✓ Free cancellation until 24h before check-in</p>
+                                    </div>
+                                    <div style="text-align: right;">
+                                        <p style="font-size: 0.9em;">1 night, 2 guests</p>
+                                        <h2 style="color: #667eea; margin: 10px 0;">$180</h2>
+                                        <p style="font-size: 0.9em; color: #6c757d;">+$32 taxes</p>
+                                        <button class="wf-button" style="margin-top: 15px;">View Details</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="subsection-title">Hotel Details Page</h3>
+            <div class="wireframe">
+                <div class="wireframe-title">Hotel Details - Desktop View</div>
+
+                <div class="wf-header">
+                    <div class="wf-logo">[LOGO] BookingSystem</div>
+                    <div class="wf-nav">
+                        <div class="wf-nav-item">← Back to Results</div>
+                        <div class="wf-nav-item">My Bookings</div>
+                        <div class="wf-nav-item">Profile</div>
+                    </div>
+                </div>
+
+                <div style="padding: 20px;">
+                    <h1>Grand Plaza Hotel</h1>
+                    <p>⭐⭐⭐⭐⭐ 4.8 (342 reviews) · 📍 123 Downtown Street, New York, NY</p>
+
+                    <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 10px; margin: 20px 0;">
+                        <div class="wf-image-placeholder" style="height: 400px; grid-row: span 2;">[Main Image]</div>
+                        <div class="wf-image-placeholder" style="height: 195px;">[Image 2]</div>
+                        <div class="wf-image-placeholder" style="height: 195px;">[Image 3]</div>
+                        <div class="wf-image-placeholder" style="height: 195px;">[Image 4]</div>
+                        <div class="wf-image-placeholder" style="height: 195px;">
+                            <button class="wf-button">View All Photos</button>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 30px; margin-top: 30px;">
+                        <div>
+                            <h2>About This Hotel</h2>
+                            <p style="margin: 15px 0;">Experience luxury in the heart of downtown. Our hotel offers modern amenities, exceptional service, and convenient access to all major attractions...</p>
+
+                            <h3 style="margin-top: 30px;">Popular Amenities</h3>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 15px 0;">
+                                <div>✓ Free WiFi</div>
+                                <div>✓ Outdoor Pool</div>
+                                <div>✓ Free Parking</div>
+                                <div>✓ Restaurant</div>
+                                <div>✓ Fitness Center</div>
+                                <div>✓ Room Service</div>
+                                <div>✓ Concierge</div>
+                                <div>✓ Bar/Lounge</div>
+                            </div>
+
+                            <h3 style="margin-top: 30px;">Available Rooms</h3>
+                            <div style="border: 2px solid #333; padding: 20px; margin: 15px 0;">
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <div>
+                                        <h4>Deluxe King Room</h4>
+                                        <p>1 King Bed · 35 m² · City View</p>
+                                        <p>✓ Free WiFi · ✓ Mini Bar · ✓ Safe</p>
+                                    </div>
+                                    <div style="text-align: right;">
+                                        <h3 style="color: #667eea;">$250/night</h3>
+                                        <button class="wf-button">Select Room</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div style="border: 2px solid #333; padding: 20px; margin: 15px 0;">
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <div>
+                                        <h4>Executive Suite</h4>
+                                        <p>1 King Bed + Sofa · 55 m² · Panoramic View</p>
+                                        <p>✓ Free WiFi · ✓ Mini Bar · ✓ Living Area · ✓ Bathtub</p>
+                                    </div>
+                                    <div style="text-align: right;">
+                                        <h3 style="color: #667eea;">$380/night</h3>
+                                        <button class="wf-button">Select Room</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h3 style="margin-top: 30px;">Guest Reviews (342)</h3>
+                            <div style="border: 2px solid #333; padding: 20px; margin: 15px 0;">
+                                <div style="display: flex; justify-content: space-between;">
+                                    <div>
+                                        <strong>John D.</strong> · ⭐⭐⭐⭐⭐
+                                        <p style="margin: 5px 0;">Verified Stay · Nov 2024</p>
+                                    </div>
+                                    <p style="color: #6c757d;">3 days ago</p>
+                                </div>
+                                <p style="margin-top: 10px;">"Excellent hotel with amazing staff. The room was spotless and the location is perfect..."</p>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div style="border: 2px solid #333; padding: 20px; position: sticky; top: 20px;">
+                                <h3>Reserve Your Room</h3>
+                                <p style="margin: 15px 0; font-size: 2em; color: #667eea;">$250<span style="font-size: 0.5em;">/night</span></p>
+
+                                <label style="display: block; margin: 15px 0;">Check-in</label>
+                                <input class="wf-input" type="date">
+
+                                <label style="display: block; margin: 15px 0;">Check-out</label>
+                                <input class="wf-input" type="date">
+
+                                <label style="display: block; margin: 15px 0;">Guests</label>
+                                <select class="wf-input">
+                                    <option>1 Adult</option>
+                                    <option>2 Adults</option>
+                                    <option>3 Adults</option>
+                                </select>
+
+                                <button class="wf-button" style="width: 100%; margin-top: 20px;">Book Now</button>
+
+                                <hr style="margin: 20px 0;">
+
+                                <div style="display: flex; justify-content: space-between; margin: 10px 0;">
+                                    <span>$250 x 3 nights</span>
+                                    <span>$750</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; margin: 10px 0;">
+                                    <span>Service fee</span>
+                                    <span>$45</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; margin: 10px 0;">
+                                    <span>Taxes</span>
+                                    <span>$80</span>
+                                </div>
+                                <hr style="margin: 20px 0;">
+                                <div style="display: flex; justify-content: space-between; font-weight: bold; font-size: 1.2em;">
+                                    <span>Total</span>
+                                    <span>$875</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="subsection-title">Booking Confirmation Flow</h3>
+            <div class="wireframe">
+                <div class="wireframe-title">Booking Flow - Multi-Step Process</div>
+
+                <div style="padding: 30px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 40px;">
+                        <div style="text-align: center; flex: 1;">
+                            <div style="width: 40px; height: 40px; background: #667eea; color: white; border-radius: 50%; margin: 0 auto; display: flex; align-items: center; justify-content: center; font-weight: bold;">1</div>
+                            <p style="margin-top: 10px;">Select Room</p>
+                        </div>
+                        <div style="flex: 1; height: 2px; background: #dee2e6; margin-top: 20px;"></div>
+                        <div style="text-align: center; flex: 1;">
+                            <div style="width: 40px; height: 40px; background: #667eea; color: white; border-radius: 50%; margin: 0 auto; display: flex; align-items: center; justify-content: center; font-weight: bold;">2</div>
+                            <p style="margin-top: 10px;">Guest Details</p>
+                        </div>
+                        <div style="flex: 1; height: 2px; background: #dee2e6; margin-top: 20px;"></div>
+                        <div style="text-align: center; flex: 1;">
+                            <div style="width: 40px; height: 40px; background: #dee2e6; color: #6c757d; border-radius: 50%; margin: 0 auto; display: flex; align-items: center; justify-content: center; font-weight: bold;">3</div>
+                            <p style="margin-top: 10px;">Payment</p>
+                        </div>
+                        <div style="flex: 1; height: 2px; background: #dee2e6; margin-top: 20px;"></div>
+                        <div style="text-align: center; flex: 1;">
+                            <div style="width: 40px; height: 40px; background: #dee2e6; color: #6c757d; border-radius: 50%; margin: 0 auto; display: flex; align-items: center; justify-content: center; font-weight: bold;">4</div>
+                            <p style="margin-top: 10px;">Confirmation</p>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 30px;">
+                        <div>
+                            <h2>Guest Information</h2>
+                            <form>
+                                <label style="display: block; margin: 20px 0 5px;">First Name *</label>
+                                <input class="wf-input" type="text" required>
+
+                                <label style="display: block; margin: 20px 0 5px;">Last Name *</label>
+                                <input class="wf-input" type="text" required>
+
+                                <label style="display: block; margin: 20px 0 5px;">Email Address *</label>
+                                <input class="wf-input" type="email" required>
+
+                                <label style="display: block; margin: 20px 0 5px;">Phone Number *</label>
+                                <input class="wf-input" type="tel" required>
+
+                                <label style="display: block; margin: 20px 0 5px;">Special Requests</label>
+                                <textarea class="wf-input" style="min-height: 100px;" placeholder="Any special requests or requirements..."></textarea>
+
+                                <label style="display: block; margin: 20px 0;">
+                                    <input type="checkbox"> I agree to the terms and conditions
+                                </label>
+
+                                <button class="wf-button" style="margin-top: 20px;">Continue to Payment</button>
+                            </form>
+                        </div>
+
+                        <div>
+                            <div style="border: 2px solid #333; padding: 20px;">
+                                <h3>Booking Summary</h3>
+                                <hr style="margin: 15px 0;">
+
+                                <p style="font-weight: bold;">Grand Plaza Hotel</p>
+                                <p style="margin: 10px 0;">Deluxe King Room</p>
+                                <p>⭐⭐⭐⭐⭐ 4.8</p>
+
+                                <hr style="margin: 15px 0;">
+
+                                <p><strong>Check-in:</strong> Dec 15, 2024</p>
+                                <p><strong>Check-out:</strong> Dec 18, 2024</p>
+                                <p><strong>Guests:</strong> 2 Adults</p>
+
+                                <hr style="margin: 15px 0;">
+
+                                <div style="display: flex; justify-content: space-between; margin: 10px 0;">
+                                    <span>3 nights</span>
+                                    <span>$750</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; margin: 10px 0;">
+                                    <span>Taxes & Fees</span>
+                                    <span>$125</span>
+                                </div>
+
+                                <hr style="margin: 15px 0;">
+
+                                <div style="display: flex; justify-content: space-between; font-size: 1.3em; font-weight: bold;">
+                                    <span>Total</span>
+                                    <span style="color: #667eea;">$875</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Mobile Wireframes -->
+        <div class="section">
+            <h2 class="section-title">6. Mobile Wireframes</h2>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px;">
+                <!-- Mobile Home -->
+                <div class="wireframe" style="max-width: 375px;">
+                    <div class="wireframe-title">Mobile - Homepage</div>
+
+                    <div style="padding: 15px; background: #667eea; color: white; display: flex; justify-content: space-between; align-items: center;">
+                        <span style="font-weight: bold;">☰</span>
+                        <span style="font-weight: bold;">BookingSystem</span>
+                        <span style="font-weight: bold;">👤</span>
+                    </div>
+
+                    <div style="padding: 20px;">
+                        <h2 style="text-align: center; margin: 20px 0;">Find Your Perfect Stay</h2>
+
+                        <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin: 20px 0;">
+                            <input class="wf-input" placeholder="Where to?" style="margin: 5px 0;">
+                            <input class="wf-input" type="date" style="margin: 5px 0;">
+                            <input class="wf-input" type="date" style="margin: 5px 0;">
+                            <button class="wf-button" style="width: 100%; margin: 10px 0;">Search</button>
+                        </div>
+
+                        <h3 style="margin: 20px 0;">Featured</h3>
+                        <div class="wf-card">
+                            <div class="wf-image-placeholder">[Image]</div>
+                            <h4>Hotel Name</h4>
+                            <p>⭐⭐⭐⭐ 4.5</p>
+                            <p style="color: #667eea; font-weight: bold;">$250/night</p>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; justify-content: space-around; padding: 15px; border-top: 2px solid #dee2e6; background: #f8f9fa;">
+                        <div style="text-align: center;">
+                            <div>🏨</div>
+                            <small>Hotels</small>
+                        </div>
+                        <div style="text-align: center;">
+                            <div>🍽️</div>
+                            <small>Restaurants</small>
+                        </div>
+                        <div style="text-align: center;">
+                            <div>📋</div>
+                            <small>Bookings</small>
+                        </div>
+                        <div style="text-align: center;">
+                            <div>👤</div>
+                            <small>Profile</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mobile Search Results -->
+                <div class="wireframe" style="max-width: 375px;">
+                    <div class="wireframe-title">Mobile - Search Results</div>
+
+                    <div style="padding: 15px; background: #667eea; color: white;">
+                        <div style="display: flex; align-items: center; gap: 15px;">
+                            <span style="font-size: 1.5em;">←</span>
+                            <div style="flex: 1;">
+                                <input style="width: 100%; padding: 8px; border: none; border-radius: 4px;" placeholder="New York · Dec 15-18">
+                            </div>
+                            <span style="font-size: 1.5em;">⚙️</span>
+                        </div>
+                    </div>
+
+                    <div style="padding: 15px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                            <strong>156 hotels found</strong>
+                            <button style="padding: 8px 15px; border: 1px solid #333; border-radius: 4px; background: white;">Sort</button>
+                        </div>
+
+                        <div class="wf-card" style="margin-bottom: 15px;">
+                            <div style="display: grid; grid-template-columns: 100px 1fr; gap: 15px;">
+                                <div class="wf-image-placeholder" style="height: 100px;">[Img]</div>
+                                <div>
+                                    <h4>Grand Plaza</h4>
+                                    <p style="font-size: 0.9em;">⭐⭐⭐⭐⭐ 4.8</p>
+                                    <p style="font-size: 0.9em;">Downtown</p>
+                                    <p style="color: #667eea; font-weight: bold; margin-top: 5px;">$250/night</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="wf-card" style="margin-bottom: 15px;">
+                            <div style="display: grid; grid-template-columns: 100px 1fr; gap: 15px;">
+                                <div class="wf-image-placeholder" style="height: 100px;">[Img]</div>
+                                <div>
+                                    <h4>Business Hotel</h4>
+                                    <p style="font-size: 0.9em;">⭐⭐⭐⭐ 4.5</p>
+                                    <p style="font-size: 0.9em;">Near Airport</p>
+                                    <p style="color: #667eea; font-weight: bold; margin-top: 5px;">$180/night</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; justify-content: space-around; padding: 15px; border-top: 2px solid #dee2e6; background: #f8f9fa; position: fixed; bottom: 0; width: 100%; max-width: 375px;">
+                        <div>🏨</div>
+                        <div>🍽️</div>
+                        <div>📋</div>
+                        <div>👤</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- User Flow Diagrams -->
+        <div class="section">
+            <h2 class="section-title">7. User Flow Diagrams</h2>
+
+            <h3 class="subsection-title">Hotel Booking Flow</h3>
+            <div style="background: #f8f9fa; padding: 30px; border-radius: 8px; text-align: center; font-family: monospace;">
+<pre style="text-align: left;">
+[Homepage] → [Search Hotels] → [Search Results]
+                                      ↓
+                              [Filter & Sort]
+                                      ↓
+                             [Hotel Details]
+                                      ↓
+                              [Select Room]
+                                      ↓
+                 [Login/Register] ← (if not authenticated)
+                                      ↓
+                             [Guest Details]
+                                      ↓
+                                [Payment]
+                                      ↓
+                             [Confirmation]
+                                      ↓
+                  [Email/SMS Confirmation Sent]
+</pre>
+            </div>
+
+            <h3 class="subsection-title">Restaurant Booking Flow</h3>
+            <div style="background: #f8f9fa; padding: 30px; border-radius: 8px; text-align: center; font-family: monospace;">
+<pre style="text-align: left;">
+[Homepage] → [Search Restaurants] → [Search Results]
+                                          ↓
+                                  [Filter by Cuisine]
+                                          ↓
+                                 [Restaurant Details]
+                                          ↓
+                                   [View Menu]
+                                          ↓
+                            [Select Date/Time/Party Size]
+                                          ↓
+                     [Login/Register] ← (if not authenticated)
+                                          ↓
+                                 [Contact Details]
+                                          ↓
+                                [Confirmation]
+                                          ↓
+                      [Email/SMS Confirmation Sent]
+</pre>
+            </div>
+        </div>
+
+        <!-- Accessibility Guidelines -->
+        <div class="section">
+            <h2 class="section-title">8. Accessibility Guidelines</h2>
+
+            <div class="info-box">
+                <h3>WCAG 2.1 Level AA Compliance</h3>
+                <ul>
+                    <li><strong>Color Contrast:</strong> Minimum 4.5:1 for normal text, 3:1 for large text</li>
+                    <li><strong>Keyboard Navigation:</strong> All interactive elements accessible via keyboard</li>
+                    <li><strong>Screen Readers:</strong> Proper ARIA labels and semantic HTML</li>
+                    <li><strong>Focus Indicators:</strong> Visible focus states for all interactive elements</li>
+                    <li><strong>Alt Text:</strong> Descriptive alt text for all images</li>
+                    <li><strong>Form Labels:</strong> Clear, associated labels for all form inputs</li>
+                    <li><strong>Error Messages:</strong> Clear, helpful error messages with suggestions</li>
+                    <li><strong>Skip Links:</strong> "Skip to main content" link for keyboard users</li>
+                    <li><strong>Zoom Support:</strong> Content readable at 200% zoom</li>
+                    <li><strong>Timing:</strong> No time limits on user actions</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Animation & Interaction Guidelines -->
+        <div class="section">
+            <h2 class="section-title">9. Animation & Microinteractions</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Interaction</th>
+                        <th>Animation</th>
+                        <th>Duration</th>
+                        <th>Easing</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Button Hover</td>
+                        <td>Background color transition, subtle lift</td>
+                        <td>200ms</td>
+                        <td>ease-in-out</td>
+                    </tr>
+                    <tr>
+                        <td>Card Hover</td>
+                        <td>Scale 1.02, shadow increase</td>
+                        <td>300ms</td>
+                        <td>ease-out</td>
+                    </tr>
+                    <tr>
+                        <td>Page Transition</td>
+                        <td>Fade in/out</td>
+                        <td>400ms</td>
+                        <td>ease-in-out</td>
+                    </tr>
+                    <tr>
+                        <td>Modal Open</td>
+                        <td>Scale from 0.9 to 1, fade in</td>
+                        <td>300ms</td>
+                        <td>ease-out</td>
+                    </tr>
+                    <tr>
+                        <td>Dropdown Open</td>
+                        <td>Slide down, fade in</td>
+                        <td>250ms</td>
+                        <td>ease-out</td>
+                    </tr>
+                    <tr>
+                        <td>Form Validation</td>
+                        <td>Shake animation for errors</td>
+                        <td>500ms</td>
+                        <td>ease-in-out</td>
+                    </tr>
+                    <tr>
+                        <td>Loading Spinner</td>
+                        <td>Continuous rotation</td>
+                        <td>1000ms</td>
+                        <td>linear</td>
+                    </tr>
+                    <tr>
+                        <td>Success Toast</td>
+                        <td>Slide in from top, auto-dismiss</td>
+                        <td>300ms + 3s</td>
+                        <td>ease-out</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="info-box">
+                <strong>Animation Best Practices:</strong>
+                <ul style="margin-top: 10px;">
+                    <li>Respect prefers-reduced-motion media query</li>
+                    <li>Use GPU-accelerated properties (transform, opacity)</li>
+                    <li>Avoid animating layout properties (width, height, top, left)</li>
+                    <li>Keep animations under 400ms for responsiveness</li>
+                    <li>Use appropriate easing functions for natural movement</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>
